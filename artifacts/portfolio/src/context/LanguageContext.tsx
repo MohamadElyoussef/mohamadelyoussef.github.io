@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect, ReactNode } from "react";
+import { createContext, useContext, useState, useEffect, ReactNode, ReactElement } from "react";
 
 export type Lang = "en" | "ar";
 
@@ -16,7 +16,7 @@ const en = {
   downloadCV: "Download CV",
   getInTouch: "Get In Touch",
   aboutTitle: "About Me",
-  aboutP1: (bold: (t: string) => JSX.Element) => <>I'm a {bold("4th-year IT Networking & Security")} student at Ajman University, UAE. Currently interning at {bold("e& (Etisalat)")} through the Bidayati Programme in the Network Automation & Orchestration department.</>,
+  aboutP1: (bold: (t: string) => ReactElement) => <>I'm a {bold("4th-year IT Networking & Security")} student at Ajman University, UAE. Currently interning at {bold("e& (Etisalat)")} through the Bidayati Programme in the Network Automation & Orchestration department.</>,
   aboutP2: "I'm building an AI-powered Security Incident Classification and Response Assistant using Python and Transformer models. Beyond the internship, I've done penetration testing, designed enterprise networks, built Android apps in Kotlin, and shipped web projects from scratch.",
   aboutP3: "I'm passionate about the intersection of AI, security, and network automation — and always looking to push further.",
   maritalBtn: "Marital Status",
@@ -56,7 +56,7 @@ const ar = {
   downloadCV: "تحميل السيرة الذاتية",
   getInTouch: "تواصل معي",
   aboutTitle: "من أنا",
-  aboutP1: (bold: (t: string) => JSX.Element) => <>أنا طالب في {bold("السنة الرابعة — شبكات وأمن تقنية المعلومات")} بجامعة عجمان. أتدرّب حالياً في {bold("e& (اتصالات)")} ضمن برنامج بدايتي في قسم أتمتة الشبكات والتنسيق.</>,
+  aboutP1: (bold: (t: string) => ReactElement) => <>أنا طالب في {bold("السنة الرابعة — شبكات وأمن تقنية المعلومات")} بجامعة عجمان. أتدرّب حالياً في {bold("e& (اتصالات)")} ضمن برنامج بدايتي في قسم أتمتة الشبكات والتنسيق.</>,
   aboutP2: "أبني مساعداً ذكياً لتصنيف الحوادث الأمنية والاستجابة لها باستخدام Python ونماذج Transformer. إلى جانب التدريب، أجريت اختبارات اختراق، وصممت شبكات مؤسسية، وبنيت تطبيقات أندرويد بـKotlin، وأنشأت مشاريع ويب من الصفر.",
   aboutP3: "أنا شغوف بتقاطع الذكاء الاصطناعي والأمن وأتمتة الشبكات — وأسعى دائماً للتطور أكثر.",
   maritalBtn: "الحالة الاجتماعية",

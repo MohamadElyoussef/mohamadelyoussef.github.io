@@ -44,6 +44,7 @@ Network Simulation, Unity Game, Web Dev Projects
 
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
+- `PORT=5000 BASE_PATH=/ pnpm --filter @workspace/portfolio run dev` — run the portfolio in Replit Preview
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from OpenAPI spec
 - `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
 - `pnpm --filter @workspace/api-server run dev` — run API server locally

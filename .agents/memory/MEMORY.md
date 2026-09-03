@@ -1,0 +1,1 @@
+- [Filtered portfolio installs](filtered-portfolio-installs.md) — install the portfolio workspace subset when API codegen packages are blocked but the frontend alone is needed.
