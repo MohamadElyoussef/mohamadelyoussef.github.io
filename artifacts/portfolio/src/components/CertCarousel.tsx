@@ -1,33 +1,28 @@
 import { useState, useRef } from "react";
-import courseraLogo from "@assets/image_1776186874314.png";
 import isc2Logo from "@assets/image_1776186885035.png";
-import yonseiLogo from "@assets/image_1776186898723.png";
 import googleLogo from "@assets/image_1776186911030.png";
-import zakaLogo from "@assets/image_1776186920759.png";
 import awsLogo from "@assets/image_1776186946154.png";
-import ibmLogo from "@assets/image_1776186960200.png";
+import ciscoLogo from "@assets/image_1776178352842.png";
 import { useLang } from "@/context/LanguageContext";
 
 interface Cert {
   title: string;
   titleAr: string;
-  issuer: string;
-  id: string;
+  issuer?: string;
+  issuerAr?: string;
+  id?: string;
   accentColor: string;
   logo: string;
-  year: string;
+  year?: string;
+  status?: string;
+  statusAr?: string;
 }
 
 const certs: Cert[] = [
-  { title: "Google Cybersecurity Professional", titleAr: "محترف الأمن السيبراني من Google", issuer: "Google / Coursera", id: "0HVUQ3HGHMMB", accentColor: "#4285f4", logo: googleLogo, year: "Dec 2025" },
-  { title: "Certified in Cybersecurity (CC)", titleAr: "مُعتمد في الأمن السيبراني (CC)", issuer: "ISC2 / Coursera", id: "5EJ1Z6515A96", accentColor: "#4a9f5c", logo: isc2Logo, year: "Mar 2026" },
-  { title: "AWS Academy Cloud Operations", titleAr: "عمليات السحابة من AWS", issuer: "Amazon Web Services", id: "975c14ab", accentColor: "#f90", logo: awsLogo, year: "May 2025" },
-  { title: "AWS Academy Cloud Foundations", titleAr: "أساسيات السحابة من AWS", issuer: "Amazon Web Services", id: "66de0f7c", accentColor: "#f90", logo: awsLogo, year: "Mar 2025" },
-  { title: "Advanced Relational Database and SQL", titleAr: "قواعد البيانات العلائقية المتقدمة وSQL", issuer: "Coursera", id: "B2KZ3G59I092", accentColor: "#0056d2", logo: courseraLogo, year: "Mar 2026" },
-  { title: "IoT Wireless & Cloud Computing", titleAr: "إنترنت الأشياء والحوسبة السحابية", issuer: "Yonsei University", id: "5MJUENNTHLBX", accentColor: "#003087", logo: yonseiLogo, year: "Mar 2026" },
-  { title: "Getting Started with Python for Data Science", titleAr: "البدء مع Python لعلم البيانات", issuer: "ZAKA", id: "ot0tsc7s90", accentColor: "#f97316", logo: zakaLogo, year: "Dec 2025" },
-  { title: "Introduction to Networking and Storage", titleAr: "مقدمة في الشبكات والتخزين", issuer: "IBM", id: "C7KYDTLUN7DA", accentColor: "#1f70c1", logo: ibmLogo, year: "Mar 2024" },
-  { title: "Understanding Basic SQL Syntax", titleAr: "فهم أساسيات SQL", issuer: "Coursera", id: "JMK03ZSR3DTE", accentColor: "#0056d2", logo: courseraLogo, year: "Nov 2024" },
+  { title: "Cisco CCNA 200-301", titleAr: "Cisco CCNA 200-301", accentColor: "#1f70c1", logo: ciscoLogo, status: "In progress", statusAr: "قيد الدراسة" },
+  { title: "Google Cybersecurity Professional Certificate", titleAr: "شهادة Google الاحترافية في الأمن السيبراني", issuer: "Google / Coursera", issuerAr: "Google / Coursera", id: "0HVUQ3HGHMMB", accentColor: "#4285f4", logo: googleLogo, year: "Dec 2025" },
+  { title: "ISC2 Certified in Cybersecurity (CC) Course", titleAr: "دورة ISC2 المعتمدة في الأمن السيبراني (CC)", issuer: "Coursera", issuerAr: "Coursera", accentColor: "#4a9f5c", logo: isc2Logo },
+  { title: "AWS Academy Graduate — Cloud Foundations & Cloud Operations", titleAr: "خريج أكاديمية AWS — أساسيات السحابة وعملياتها", issuer: "AWS Academy", issuerAr: "أكاديمية AWS", accentColor: "#f90", logo: awsLogo, year: "2025" },
 ];
 
 export default function CertCarousel() {
@@ -100,13 +95,17 @@ export default function CertCarousel() {
               </div>
               <div>
                 <p className="text-white font-bold text-base leading-snug mb-1">{certTitle(cert)}</p>
-                <p className="text-sm font-medium" style={{ color: cert.accentColor }}>{cert.issuer}</p>
+                {(cert.issuer || cert.status) && (
+                  <p className="text-sm font-medium" style={{ color: cert.accentColor }}>
+                    {lang === "ar" ? (cert.issuerAr ?? cert.statusAr) : (cert.issuer ?? cert.status)}
+                  </p>
+                )}
               </div>
             </div>
             <div className="flex items-center justify-between">
-              <span className="tag tag-blue text-xs font-mono">ID: {cert.id.slice(0, 8).toUpperCase()}</span>
-              <span className="text-xs font-mono px-3 py-1 rounded-full"
-                style={{ background: "rgba(255,255,255,0.05)", color: "hsl(215 20% 50%)" }}>{cert.year}</span>
+              {cert.id && <span className="tag tag-blue text-xs font-mono">ID: {cert.id}</span>}
+              {cert.year && <span className="text-xs font-mono px-3 py-1 rounded-full"
+                style={{ background: "rgba(255,255,255,0.05)", color: "hsl(215 20% 50%)" }}>{cert.year}</span>}
             </div>
           </div>
         </div>

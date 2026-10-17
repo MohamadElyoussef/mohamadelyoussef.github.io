@@ -11,21 +11,15 @@ import wiresharkImg from "@assets/image_1776178214492.png";
 import nessusImg from "@assets/image_1776178242133.png";
 import kaliImg from "@assets/image_1776178252361.png";
 import ciscoImg from "@assets/image_1776178352842.png";
-import windowsXPImg from "@assets/image_1776178419545.png";
 import virtualBoxImg from "@assets/image_1776178460918.png";
 
 /* ── project screenshots ───────────────────────────── */
-import unityGameImg from "@assets/image_1778186106346.png";
-import carMaintenanceImg from "@assets/image_1776181493265.png";
 import carCareImg from "@assets/image_1782291131170.png";
 import cybersecLabsImg from "@assets/image_1776184060375.png";
 import technovaImg from "@assets/image_1776185726315.png";
-import gamingWebsiteImg from "@assets/image_1776188180874.png";
-import webDevImg from "@assets/image_1776228996265.png";
 import uniclassImg from "@assets/uniclassImg.png";
 import etisalatLogo from "@assets/etisalat_logo.png";
 import ajmanUniversityLogo from "@assets/ajman_university_logo.png";
-import maarifaSchoolLogo from "@assets/maarifa_school_logo.png";
 import gitexLogo from "@assets/gitex_logo.png";
 import digitalDubaiLogo from "@assets/digital_dubai_logo.png";
 
@@ -46,78 +40,44 @@ function useSwipe(onLeft: () => void, onRight: () => void) {
 }
 
 /* ─────────────────────────────────────────────
-   GREETING BADGE
-───────────────────────────────────────────── */
-function GreetingBadge() {
-  const [phase, setPhase] = useState<"en" | "ar">("en");
-
-  useEffect(() => {
-    const cycle = () => setPhase((p) => (p === "en" ? "ar" : "en"));
-    const interval = setInterval(cycle, 2800);
-    return () => clearInterval(interval);
-  }, []);
-
-  return (
-    <div style={{
-      position: "absolute", top: "4rem", right: "1.5rem",
-      background: "rgba(255,255,255,0.03)",
-      border: "1px solid rgba(255,255,255,0.08)",
-      borderRadius: "16px", padding: "8px 18px",
-      animation: "reveal-up 0.5s ease forwards",
-      backdropFilter: "blur(8px)",
-      zIndex: 10,
-    }}>
-      <p style={{
-        color: "hsl(215 20% 52%)",
-        fontFamily: "monospace",
-        fontSize: "0.85rem",
-        fontWeight: 500,
-        letterSpacing: "0.02em",
-        transition: "opacity 0.5s",
-        opacity: 1,
-        direction: phase === "ar" ? "rtl" : "ltr",
-      }}>
-        {phase === "en" ? "Assalam Alaikum" : "السلام عليكم"}
-      </p>
-    </div>
-  );
-}
-
-/* ─────────────────────────────────────────────
    SKILLS
 ───────────────────────────────────────────── */
-const languages = [
-  { name: "Python", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg", color: "#fbbf24" },
-  { name: "Java", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg", color: "#f97316" },
-  { name: "JavaScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg", color: "#facc15" },
-  { name: "TypeScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg", color: "#3b82f6" },
-  { name: "C#", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg", color: "#9b59b6" },
-  { name: "SQL", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azuresqldatabase/azuresqldatabase-original.svg", color: "#34d399" },
-  { name: "HTML/CSS", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg", color: "#f97316" },
-  { name: "R", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/r/r-original.svg", color: "#276dc3" },
-  { name: "Bash", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bash/bash-original.svg", color: "#e2e8f0" },
-  { name: "Kotlin", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kotlin/kotlin-original.svg", color: "#7f52ff" },
+const programmingAI = [
+  { name: "Python", icon: "text:Py", color: "#fbbf24" },
+  { name: "Java", icon: "text:Java", color: "#f97316" },
+  { name: "SQL", icon: "text:SQL", color: "#34d399" },
+  { name: "Local LLMs (Ollama)", icon: "text:LLM", color: "#e2e8f0" },
+  { name: "RAG", icon: "text:RAG", color: "#60a5fa" },
+  { name: "LangChain", icon: "text:LC", color: "#60a5fa" },
+  { name: "Machine Learning", icon: "text:ML", color: "#fb923c" },
 ];
 const securityTools = [
-  { name: "Kali", icon: kaliImg, color: "#4ade80" },
-  { name: "Burp Suite", icon: burpSuiteImg, color: "#f97316" },
-  { name: "Nmap", icon: "https://nmap.org/images/nmap-logo-256x256.png", color: "#4ade80" },
+  { name: "Kali Linux", icon: kaliImg, color: "#4ade80" },
+  { name: "Nmap", icon: "text:N", color: "#4ade80" },
   { name: "Metasploit", icon: metasploitImg, color: "#f87171" },
-  { name: "Wireshark", icon: wiresharkImg, color: "#60a5fa" },
+  { name: "Burp Suite", icon: burpSuiteImg, color: "#f97316" },
   { name: "Nessus", icon: nessusImg, color: "#34d399" },
+  { name: "MITRE ATT&CK", icon: "text:ATT&CK", color: "#e2e8f0" },
+];
+const networking = [
+  { name: "TCP/IP & OSI", icon: "text:OSI", color: "#60a5fa" },
+  { name: "Subnetting & VLSM", icon: "text:VLSM", color: "#60a5fa" },
+  { name: "VLANs", icon: ciscoImg, color: "#818cf8" },
+  { name: "Routing & Switching", icon: ciscoImg, color: "#818cf8" },
+  { name: "HSRP", icon: ciscoImg, color: "#818cf8" },
+  { name: "QoS", icon: ciscoImg, color: "#818cf8" },
+  { name: "Cisco IOS CLI", icon: ciscoImg, color: "#818cf8" },
+  { name: "Cisco Packet Tracer", icon: ciscoImg, color: "#818cf8" },
+  { name: "Wireshark", icon: wiresharkImg, color: "#60a5fa" },
 ];
 const platforms = [
-  { name: "Cisco Packet Tracer", icon: ciscoImg, color: "#818cf8" },
-  { name: "AWS", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg", color: "#fb923c" },
+  { name: "Linux", icon: "text:LIN", color: "#e2e8f0" },
+  { name: "Windows", icon: "text:Win", color: "#60a5fa" },
+  { name: "AWS", icon: "text:AWS", color: "#fb923c" },
+  { name: "GitHub", icon: "text:GH", color: "#e2e8f0" },
   { name: "VirtualBox", icon: virtualBoxImg, color: "#3b82f6" },
-  { name: "Windows XP", icon: windowsXPImg, color: "#60a5fa" },
-  { name: "Unity", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/unity/unity-original.svg", color: "#e2e8f0" },
-  { name: "Android Studio", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/androidstudio/androidstudio-original.svg", color: "#4ade80" },
-  { name: "React", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg", color: "#38bdf8" },
-  { name: "FastAPI", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg", color: "#34d399" },
-  { name: "PostgreSQL", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg", color: "#60a5fa" },
-  { name: "Webpack", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/webpack/webpack-original.svg", color: "#60a5fa" },
-  { name: "GitHub", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg", color: "#e2e8f0" },
+  { name: "FastAPI", icon: "text:API", color: "#34d399" },
+  { name: "PostgreSQL", icon: "text:DB", color: "#60a5fa" },
 ];
 
 /* ─────────────────────────────────────────────
@@ -134,10 +94,131 @@ interface Project {
   screenshot: string;
   bullets: string[];
   bulletsAr: string[];
+  date?: string;
+  dateAr?: string;
+  award?: string;
+  awardAr?: string;
   link?: { url: string; label: string; labelAr: string };
 }
 
 const projects: Project[] = [
+  {
+    title: "NetGuard: AI Network Intrusion Detection", titleAr: "NetGuard: كشف اختراقات الشبكات بالذكاء الاصطناعي",
+    description: "AI system that detects network attacks in real time and writes incident reports.",
+    descriptionAr: "نظام ذكاء اصطناعي يكتشف الهجمات على الشبكات في الوقت الفعلي ويُعدّ تقارير الحوادث.",
+    tags: ["Python", "Machine Learning", "Wireshark", "Local LLM"], tagColor: "blue", icon: "🛡️",
+    skills: [],
+    date: "Summer 2026 · e& internship", dateAr: "صيف 2026 · تدريب e&",
+    gradient: "linear-gradient(135deg, rgba(96,165,250,0.15) 0%, rgba(10,15,30,0.95) 100%)",
+    iconBg: "rgba(96,165,250,0.18)", screenshot: cybersecLabsImg,
+    bullets: [
+      "Classifies network traffic as normal or as one of 14 attack types.",
+      "Prepared and preprocessed a dataset of 2.8 million network-flow records for training.",
+      "Captures live traffic and analyses Wireshark PCAP files, grouping packets into flows.",
+      "AI assistant writes incident reports based on MITRE ATT&CK and NIST guidance.",
+      "Web dashboard with live alerts. Presented to the e& department Director and team leader.",
+    ],
+    bulletsAr: [
+      "يصنّف حركة مرور الشبكة إلى طبيعية أو واحدة من 14 نوعاً من الهجمات.",
+      "جهّزتُ وعالجتُ مسبقاً مجموعة بيانات تضم 2.8 مليون سجل لتدفقات الشبكة لاستخدامها في التدريب.",
+      "يلتقط حركة المرور الحية ويحلل ملفات Wireshark PCAP، مع تجميع الحزم في تدفقات.",
+      "يُعدّ مساعد الذكاء الاصطناعي تقارير الحوادث استناداً إلى MITRE ATT&CK وإرشادات NIST.",
+      "لوحة ويب تعرض التنبيهات الحية. قدّمتُ النظام إلى مدير قسم e& وقائد الفريق.",
+    ],
+    link: { url: "https://github.com/MohamadElyoussef/NetGuard", label: "View on GitHub", labelAr: "عرض على GitHub" },
+  },
+  {
+    title: "Multi-Target Penetration Test", titleAr: "اختبار اختراق متعدد الأهداف",
+    description: "Penetration test on three lab machines, 6 critical vulnerabilities documented.",
+    descriptionAr: "اختبار اختراق لثلاثة أجهزة مختبرية، مع توثيق 6 ثغرات حرجة.",
+    tags: ["Kali Linux", "Nmap", "Metasploit", "Burp Suite", "Wireshark"], tagColor: "orange", icon: "🔓",
+    skills: [],
+    date: "Spring 2026", dateAr: "ربيع 2026",
+    gradient: "linear-gradient(135deg, rgba(251,146,60,0.12) 0%, rgba(10,15,30,0.95) 100%)",
+    iconBg: "rgba(251,146,60,0.15)", screenshot: cybersecLabsImg,
+    bullets: [
+      "Tested three lab machines: Metasploitable Linux, Windows XP and Windows 7.",
+      "Gained SYSTEM-level access through unpatched Windows SMB using MS08-067 and EternalBlue.",
+      "Exploited the VSFTPD 2.3.4 backdoor for root access and confirmed weak SSH credentials.",
+      "Captured password hashes with LLMNR poisoning, cracked them and moved to another machine.",
+      "Documented everything in a full penetration test report with fixes.",
+    ],
+    bulletsAr: [
+      "اختبرت ثلاثة أجهزة مختبرية: Metasploitable Linux وWindows XP وWindows 7.",
+      "حصلت على صلاحيات SYSTEM عبر خدمة SMB غير محدّثة في Windows باستخدام MS08-067 وEternalBlue.",
+      "استغلتُ الباب الخلفي في VSFTPD 2.3.4 للحصول على صلاحيات root، وتحققت من ضعف بيانات اعتماد SSH.",
+      "التقطتُ تجزئات كلمات المرور عبر تسميم LLMNR، وفككتها ثم انتقلت إلى جهاز آخر.",
+      "وثّقتُ جميع النتائج في تقرير اختبار اختراق كامل يتضمن المعالجات.",
+    ],
+    link: { url: `${import.meta.env.BASE_URL}RedTeam_Pentest_Report.pdf`, label: "Full report", labelAr: "التقرير الكامل" },
+  },
+  {
+    title: "TechNova Solutions: Network Design (Ajman University)", titleAr: "TechNova Solutions: تصميم الشبكة (جامعة عجمان)",
+    description: "LAN/WAN network design for a company with 3 UAE branches and 150 users.",
+    descriptionAr: "تصميم شبكة LAN/WAN لشركة لديها 3 فروع في الإمارات و150 مستخدماً.",
+    tags: ["Cisco Packet Tracer", "VLANs", "VLSM", "HSRP", "QoS", "Firewalls"], tagColor: "blue", icon: "🌐",
+    skills: [],
+    gradient: "linear-gradient(135deg, rgba(99,179,237,0.12) 0%, rgba(10,15,30,0.95) 100%)",
+    iconBg: "rgba(99,179,237,0.15)", screenshot: technovaImg,
+    bullets: [
+      "Three-tier design (core, distribution, access) for three branches and up to 150 users.",
+      "High availability with two internet providers, redundant devices and HSRP gateway backup.",
+      "Departments separated with VLANs and IP addressing planned with VLSM.",
+      "Perimeter firewalls, and QoS to prioritise voice and video traffic.",
+    ],
+    bulletsAr: [
+      "تصميم من ثلاث طبقات (النواة والتوزيع والوصول) لثلاثة فروع وما يصل إلى 150 مستخدماً.",
+      "توافرية عالية عبر مزوّدَي إنترنت وأجهزة احتياطية ونسخة احتياطية للبوابة باستخدام HSRP.",
+      "فصل الأقسام باستخدام VLANs وتخطيط عناوين IP باستخدام VLSM.",
+      "جدران حماية محيطية وQoS لإعطاء أولوية لحركة الصوت والفيديو.",
+    ],
+  },
+  {
+    title: "Uniclass Scheduler", titleAr: "يونيكلاس شيدولر",
+    description: "Web system that automatically builds conflict-free university timetables.",
+    descriptionAr: "نظام ويب يُنشئ جداول جامعية خالية من التعارضات تلقائياً.",
+    tags: ["Python", "FastAPI", "React", "PostgreSQL"], tagColor: "blue", icon: "🗓️",
+    skills: [],
+    date: "Spring 2026", dateAr: "ربيع 2026",
+    award: "1st Place", awardAr: "المركز الأول",
+    gradient: "linear-gradient(135deg, rgba(99,102,241,0.15) 0%, rgba(10,15,30,0.95) 100%)",
+    iconBg: "rgba(99,102,241,0.18)", screenshot: uniclassImg,
+    bullets: [
+      "1st place at the 6th CEIT Senior Design Showcase, Ajman University.",
+      "Automatically generates conflict-free timetables in seconds.",
+      "Secure logins for different user roles (admin, staff).",
+      "Export schedules to PDF, Word and Excel.",
+    ],
+    bulletsAr: [
+      "المركز الأول في معرض CEIT السادس لمشاريع التخرج بجامعة عجمان.",
+      "إنشاء جداول دراسية خالية من التعارضات تلقائياً خلال ثوانٍ.",
+      "تسجيل دخول آمن لأدوار مستخدمين مختلفة (المسؤول والموظفون).",
+      "تصدير الجداول بصيغ PDF وWord وExcel.",
+    ],
+    link: { url: "https://capstone-project-frontend-nine.vercel.app/", label: "Live demo", labelAr: "عرض مباشر" },
+  },
+  {
+    title: "Local AI Chatbot (RAG)", titleAr: "روبوت محادثة محلي بالذكاء الاصطناعي (RAG)",
+    description: "Chatbot that answers questions from documents using a local AI model.",
+    descriptionAr: "روبوت محادثة يجيب عن الأسئلة من المستندات باستخدام نموذج ذكاء اصطناعي محلي.",
+    tags: ["Python", "LangChain", "ChromaDB", "Ollama"], tagColor: "purple", icon: "🤖",
+    skills: [],
+    date: "2026",
+    dateAr: "2026",
+    gradient: "linear-gradient(135deg, rgba(167,139,250,0.12) 0%, rgba(10,15,30,0.95) 100%)",
+    iconBg: "rgba(167,139,250,0.15)", screenshot: cybersecLabsImg,
+    bullets: [
+      "Runs fully locally with no external AI service.",
+      "Combines keyword search with meaning-based search to find exact names and codes.",
+      "Two versions: a simple baseline and an improved version with re-ranking.",
+    ],
+    bulletsAr: [
+      "يعمل بالكامل محلياً دون أي خدمة ذكاء اصطناعي خارجية.",
+      "يجمع بين البحث بالكلمات المفتاحية والبحث الدلالي للعثور على الأسماء والرموز بدقة.",
+      "يتضمن إصدارين: إصداراً أساسياً بسيطاً وآخر محسّناً بإعادة ترتيب النتائج.",
+    ],
+    link: { url: "https://github.com/MohamadElyoussef/RAG-Chatbot", label: "View on GitHub", labelAr: "عرض على GitHub" },
+  },
   {
     title: "CarCare", titleAr: "كير كار",
     description: "Mobile-first web app for UAE drivers to manage vehicles and stay on top of car maintenance. Book inspections, build custom checklists by car zone, and run them live with a real-time diagram.",
@@ -159,139 +240,6 @@ const projects: Project[] = [
       "تم تجميع Kotlin إلى JavaScript باستخدام Kotlin/JS والحزم بـ Webpack والنشر عبر GitHub Actions إلى GitHub Pages.",
     ],
     link: { url: "https://mohamadelyoussef.github.io/CarCare/", label: "View App", labelAr: "عرض التطبيق" },
-  },
-  {
-    title: "Multi-Target Red Team Assessment", titleAr: "تقييم الفريق الأحمر متعدد الأهداف",
-    description: "Enterprise-grade penetration test against three environments — exploiting 6 critical CVEs including EternalBlue and VSFTPD backdoor.",
-    descriptionAr: "اختبار اختراق على مستوى المؤسسات ضد ثلاث بيئات — استغلال 6 ثغرات حرجة بما فيها EternalBlue وباب خلفي في VSFTPD.",
-    tags: ["Red Team", "Pen Test"], tagColor: "orange", icon: "🔓",
-    skills: ["Kali Linux", "Metasploit", "Nmap", "Burp Suite", "Wireshark", "Responder"],
-    gradient: "linear-gradient(135deg, rgba(251,146,60,0.12) 0%, rgba(10,15,30,0.95) 100%)",
-    iconBg: "rgba(251,146,60,0.15)", screenshot: cybersecLabsImg,
-    bullets: [
-      "Executed a structured penetration test against three target environments (Metasploitable Linux, Windows XP, Windows 7), successfully exploiting 6 critical vulnerabilities across all systems.",
-      "Achieved remote SYSTEM-level code execution via MS08-067 (CVE-2008-4250) and MS17-010 EternalBlue (CVE-2017-0143) on unpatched Windows SMB services without authentication.",
-      "Exploited a VSFTPD v2.3.4 supply-chain backdoor (CVE-2011-2523) to obtain root shell access and confirmed default-credential risk via SSH brute-force on Metasploitable.",
-      "Executed client-side attacks including a malicious HTA payload delivery and LLMNR poisoning with NTLMv2 hash capture and offline cracking followed by an SSH lateral movement pivot.",
-      "Produced a professional penetration test report documenting full attack chains, CVE references, risk ratings, and prioritized remediation recommendations.",
-    ],
-    bulletsAr: [
-      "نفّذت اختبار اختراق منظّم ضد ثلاث بيئات مستهدفة (Metasploitable Linux وWindows XP وWindows 7)، مع استغلال 6 ثغرات حرجة عبر جميع الأنظمة.",
-      "حققت تنفيذ كود بصلاحيات SYSTEM عن بُعد عبر MS08-067 وEternalBlue MS17-010 على خدمات SMB غير مُرقَّعة.",
-      "استغللت الباب الخلفي في VSFTPD v2.3.4 للحصول على صلاحيات root، وأكّدت مخاطر بيانات الاعتماد الافتراضية.",
-      "نفّذت هجمات على جانب العميل تشمل تسليم حمولة HTA خبيثة وتسميم LLMNR مع التقاط هاش NTLMv2 وكسره دون اتصال.",
-      "أنتجت تقرير اختبار اختراق احترافياً يوثّق سلاسل الهجوم الكاملة ومراجع CVE وتقييمات المخاطر وتوصيات المعالجة.",
-    ],
-    link: { url: `${import.meta.env.BASE_URL}RedTeam_Pentest_Report.pdf`, label: "View Report", labelAr: "عرض التقرير" },
-  },
-  {
-    title: "Gaming Website with Integrated Mini-Game", titleAr: "موقع ألعاب مع لعبة مدمجة",
-    description: "Interactive gaming website featuring an embedded mini-game built with HTML, CSS, and JavaScript.",
-    descriptionAr: "موقع ألعاب تفاعلي يحتوي على لعبة مدمجة مبني بـ HTML وCSS وJavaScript.",
-    tags: ["Web Dev", "Games"], tagColor: "purple", icon: "🎮",
-    skills: ["HTML5", "CSS3", "JavaScript"],
-    gradient: "linear-gradient(135deg, rgba(167,139,250,0.12) 0%, rgba(10,15,30,0.95) 100%)",
-    iconBg: "rgba(167,139,250,0.15)", screenshot: gamingWebsiteImg,
-    bullets: [
-      "Designed and developed an interactive gaming website featuring an embedded mini-game for enhanced user engagement.",
-      "Implemented front-end development using HTML, CSS, and JavaScript to create responsive and user-friendly interfaces.",
-      "Integrated game logic, scoring system, and interactive elements to deliver a dynamic user experience.",
-    ],
-    bulletsAr: [
-      "صممت وطورت موقع ألعاب تفاعلياً يتضمن لعبة مصغّرة مدمجة لتعزيز تفاعل المستخدم.",
-      "نفّذت تطوير الواجهة الأمامية باستخدام HTML وCSS وJavaScript لإنشاء واجهات مستجيبة وسهلة الاستخدام.",
-      "دمجت منطق اللعبة ونظام التسجيل والعناصر التفاعلية لتقديم تجربة مستخدم ديناميكية.",
-    ],
-    link: { url: "https://drive.google.com/drive/folders/1mnd68uz0DdqcJS2OOATjXSrWvuc-0tHz", label: "View Files", labelAr: "عرض الملفات" },
-  },
-  {
-    title: "TechNova Solutions — Network Design", titleAr: "TechNova Solutions — تصميم الشبكة",
-    description: "Scalable WAN/LAN for 150+ users across 3 UAE branches. Three-tier topology, Hub-and-Spoke VPN, 10 Gbps backbone, 99.95% uptime.",
-    descriptionAr: "بنية تحتية للشبكة تخدم أكثر من 150 مستخدماً عبر 3 فروع في الإمارات.",
-    tags: ["Networking", "Infrastructure"], tagColor: "blue", icon: "🌐",
-    skills: ["Cisco Packet Tracer", "VPN", "VLAN", "HSRP", "QoS"],
-    gradient: "linear-gradient(135deg, rgba(99,179,237,0.12) 0%, rgba(10,15,30,0.95) 100%)",
-    iconBg: "rgba(99,179,237,0.15)", screenshot: technovaImg,
-    bullets: [
-      "Designed a scalable and secure WAN/LAN infrastructure for an expanding IT services company to support up to 150 concurrent users across three UAE branches.",
-      "Developed a three-tier hierarchical network topology (Core, Distribution, Access) utilizing Cisco hardware and a Hub-and-Spoke VPN for secure inter-branch connectivity.",
-      "Engineered a high-availability architecture targeting 99.95% uptime by integrating dual-homed ISPs, redundant multilayer switches and routers, and First Hop Redundancy Protocols (HSRP/VRRP).",
-      "Optimized network performance for mission-critical applications by designing a 10 Gbps backbone throughput and configuring Quality of Service (QoS) policies to prioritize VoIP and video traffic (sub-50ms latency).",
-      "Implemented a multi-layered security strategy utilizing perimeter firewalls, strict VLAN segmentation, and Multi-Factor Authentication (MFA), alongside a Class C IP addressing scheme using VLSM.",
-    ],
-    bulletsAr: [
-      "صممت بنية تحتية شبكية قابلة للتوسع وآمنة لشركة خدمات تقنية متنامية لدعم ما يصل إلى 150 مستخدماً متزامناً عبر ثلاثة فروع في الإمارات.",
-      "طورت طبولوجيا شبكية هرمية ثلاثية الطبقات (Core/Distribution/Access) باستخدام أجهزة Cisco وVPN من النوع Hub-and-Spoke.",
-      "صممت بنية عالية التوافر تستهدف وقت تشغيل 99.95% بدمج ISPs مزدوجة ومفاتيح ومسارات متكررة.",
-      "حسّنت أداء الشبكة لتطبيقات المهام الحيوية بتصميم سرعة عمود فقري 10 Gbps وسياسات QoS لأولوية VoIP والفيديو.",
-      "نفّذت استراتيجية أمان متعددة الطبقات تشمل جدران حماية محيطية وتقسيم VLAN صارم والمصادقة متعددة العوامل.",
-    ],
-    link: { url: "https://docs.google.com/document/d/1JJ_T-ITZSjNQaZGzfjyNFNU85kaZnSvR/edit?pli=1", label: "View Full Report", labelAr: "عرض التقرير الكامل" },
-  },
-  {
-    title: "Unity Game Development", titleAr: "تطوير لعبة Unity",
-    description: "Action game built with Unity and C#. Features zombie AI, collision detection, scoring system, and polished UI.",
-    descriptionAr: "لعبة حركية مبنية بـ Unity وC# مع ذكاء اصطناعي وكشف تصادم ونظام نقاط.",
-    tags: ["Game Dev", "Unity"], tagColor: "purple", icon: "🎯",
-    skills: ["Unity", "C#", "Game Design", "AI Behaviors"],
-    gradient: "linear-gradient(135deg, rgba(129,140,248,0.12) 0%, rgba(10,15,30,0.95) 100%)",
-    iconBg: "rgba(129,140,248,0.15)", screenshot: unityGameImg,
-    bullets: [
-      "Designed and developed an interactive game using Unity and C#, implementing gameplay mechanics, player controls, and interactive UI.",
-      "Implemented basic AI behaviors, collision detection, and scoring system to enhance player experience.",
-      "Tested and debugged the game to ensure smooth performance and a polished user experience.",
-    ],
-    bulletsAr: [
-      "صممت وطورت لعبة تفاعلية باستخدام Unity وC#، مع تنفيذ ميكانيكيات اللعب وتحكم اللاعب وواجهة مستخدم تفاعلية.",
-      "نفّذت سلوكيات AI الأساسية وكشف التصادم ونظام التسجيل لتحسين تجربة اللاعب.",
-      "اختبرت اللعبة وأصلحت الأخطاء لضمان أداء سلس وتجربة مستخدم مصقولة.",
-    ],
-    link: { url: "https://drive.google.com/file/d/126JLXttt4jxcUoKdxKEUcipytzfDK1UQ/view", label: "View Game", labelAr: "عرض اللعبة" },
-  },
-  {
-    title: "Uniclass Scheduler", titleAr: "يونيكلاس شيدولر",
-    description: "Automated university timetabling system solving an NP-hard constraint-satisfaction problem using Google OR-Tools CP-SAT, generating conflict-free schedules in seconds.",
-    descriptionAr: "نظام جدولة جامعي آلي يحل مسألة إشباع القيود NP-Hard باستخدام Google OR-Tools، ينتج جداول زمنية خالية من التعارضات في ثوانٍ.",
-    tags: ["Full-Stack", "AI/OR"], tagColor: "blue", icon: "🗓️",
-    skills: ["FastAPI", "React 19", "TypeScript", "PostgreSQL", "Google OR-Tools", "JWT"],
-    gradient: "linear-gradient(135deg, rgba(99,102,241,0.15) 0%, rgba(10,15,30,0.95) 100%)",
-    iconBg: "rgba(99,102,241,0.18)", screenshot: uniclassImg,
-    bullets: [
-      "Built a full-stack university timetabling system that solves an NP-hard constraint-satisfaction problem using Google OR-Tools CP-SAT solver, generating conflict-free schedules in seconds for realistic university datasets.",
-      "Designed a Python FastAPI REST API with JWT authentication and role-based access control, backed by a PostgreSQL relational database with a clean ORM layer.",
-      "Developed a React 19 + TypeScript frontend with an interactive weekly schedule grid, manual-edit capability, and unscheduled-section conflict resolution suggestions for administrators.",
-      "Delivered multi-format schedule export (PDF, DOCX, Excel) and automated handling of hard constraints including room capacity, instructor availability, and time-slot uniqueness.",
-    ],
-    bulletsAr: [
-      "بنيت نظام جدولة جامعي متكامل يحل مسألة إشباع القيود NP-Hard باستخدام محرك Google OR-Tools CP-SAT، ينتج جداول خالية من التعارضات في ثوانٍ.",
-      "صممت واجهة برمجية Python FastAPI مع مصادقة JWT وتحكم في الوصول قائم على الأدوار، مدعومة بقاعدة بيانات PostgreSQL.",
-      "طورت واجهة أمامية بـ React 19 وTypeScript تتضمن شبكة جدول أسبوعي تفاعلية وإمكانية التعديل اليدوي واقتراحات لحل التعارضات.",
-      "وفّرت تصدير الجدول بصيغ متعددة (PDF وDOCX وExcel) مع معالجة آلية للقيود الصارمة كسعة القاعات وتوافر المدرسين وفرادة الفترات الزمنية.",
-    ],
-    link: { url: `${import.meta.env.BASE_URL}Uniclass_Scheduler_Report.pdf`, label: "Read Report", labelAr: "قراءة التقرير" },
-  },
-  {
-    title: "Web Development Projects", titleAr: "مشاريع تطوير الويب",
-    description: "Dynamic e-commerce prototype (BigBack Grocery) with login, user tracking, shopping cart, cookies, and session management.",
-    descriptionAr: "نموذج تجارة إلكترونية (BigBack للبقالة) مع تسجيل دخول وسلة تسوق وإدارة جلسات.",
-    tags: ["Web Dev", "E-Commerce"], tagColor: "green", icon: "💻",
-    skills: ["HTML5", "CSS3", "JavaScript", "SQL"],
-    gradient: "linear-gradient(135deg, rgba(52,211,153,0.12) 0%, rgba(10,15,30,0.95) 100%)",
-    iconBg: "rgba(52,211,153,0.15)", screenshot: webDevImg,
-    bullets: [
-      "Developed dynamic and responsive web applications using HTML, CSS, JavaScript, and XML.",
-      "Designed user-friendly interfaces and implemented interactive features to enhance user experience.",
-      "Built an e-commerce prototype with login, user tracking, and shopping cart functionality.",
-      "Implemented cookies and session management to deliver a personalized user experience.",
-      "Utilized structured data management and front-end integration techniques for seamless performance.",
-    ],
-    bulletsAr: [
-      "طورت تطبيقات ويب ديناميكية ومستجيبة باستخدام HTML وCSS وJavaScript وXML.",
-      "صممت واجهات سهلة الاستخدام ونفّذت ميزات تفاعلية لتحسين تجربة المستخدم.",
-      "بنيت نموذج تجارة إلكترونية مع تسجيل الدخول وتتبع المستخدم ووظيفة عربة التسوق.",
-      "نفّذت ملفات تعريف الارتباط وإدارة الجلسات لتقديم تجربة مستخدم مخصصة.",
-      "استخدمت تقنيات إدارة البيانات المنظمة وتكامل الواجهة الأمامية لأداء سلس.",
-    ],
   },
 ];
 
@@ -345,7 +293,13 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
 
         {/* Content */}
         <div style={{ padding: "2rem" }}>
-          <h2 style={{ color: "white", fontWeight: 700, fontSize: "1.35rem", marginBottom: "1.5rem", lineHeight: 1.3 }}>{title}</h2>
+          <h2 style={{ color: "white", fontWeight: 700, fontSize: "1.35rem", marginBottom: project.date ? "0.35rem" : "1.5rem", lineHeight: 1.3 }}>{title}</h2>
+          {project.date && (
+            <p style={{ color: "hsl(215 20% 55%)", fontSize: "0.82rem", marginBottom: "1.25rem" }}>
+              {lang === "ar" ? project.dateAr : project.date}
+              {project.award && <span style={{ marginInlineStart: 10, color: "#fbbf24", fontWeight: 700 }}>{lang === "ar" ? project.awardAr : project.award}</span>}
+            </p>
+          )}
 
           {/* Skills */}
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: "1.5rem" }}>
@@ -491,6 +445,12 @@ function ProjectCarousel({ onReadMore }: { onReadMore: (p: Project) => void }) {
           </div>
           <div className="p-7">
             <h3 className="text-white font-bold text-xl mb-3">{ptitle(p)}</h3>
+            {(p.date || p.award) && (
+              <div className="flex flex-wrap items-center gap-2 mb-3">
+                {p.date && <span className="text-xs font-mono" style={{ color: "hsl(215 20% 48%)" }}>{lang === "ar" ? p.dateAr : p.date}</span>}
+                {p.award && <span className="text-xs font-semibold px-2.5 py-1 rounded-full" style={{ background: "rgba(251,191,36,0.13)", color: "#fbbf24", border: "1px solid rgba(251,191,36,0.3)" }}>🏆 {lang === "ar" ? p.awardAr : p.award}</span>}
+              </div>
+            )}
             <p className="text-sm leading-relaxed mb-5" style={{ color: "hsl(215 20% 60%)" }}>{pdesc(p)}</p>
             <div className="flex flex-wrap gap-2 mb-5">
               {p.skills.map((s) => (
@@ -538,28 +498,85 @@ function ProjectCarousel({ onReadMore }: { onReadMore: (p: Project) => void }) {
 /* ─────────────────────────────────────────────
    EXPERIENCE CAROUSEL
 ───────────────────────────────────────────── */
-const internship = {
-  title: "e& (Etisalat) — Bidayati Internship", titleAr: "e& (اتصالات) — برنامج بدايتي",
-  org: "Network Automation & Orchestration Department", orgAr: "قسم أتمتة الشبكات والتنسيق",
-  date: "May 2026 – Present",
-  color: "#e8001c", icon: "🏢",
-  bullets: [
-    "Building an AI Security Incident Classification & Response Assistant using Transformer models and Python automation.",
-    "Designing an automated remediation recommendation engine mapping threats to response playbooks by severity.",
-    "Automating network diagnostics workflows and structured incident reporting within e&'s enterprise infrastructure.",
-  ],
-  bulletsAr: [
-    "بناء مساعد ذكي لتصنيف الحوادث الأمنية والاستجابة لها باستخدام نماذج Transformer وأتمتة Python.",
-    "تصميم محرك توصية للمعالجة التلقائية يربط التهديدات بدليل الاستجابة حسب مستوى الخطورة.",
-    "أتمتة سير عمل تشخيص الشبكات وإعداد تقارير الحوادث المنظّمة ضمن بنية e& التحتية.",
-  ],
-};
+interface Experience {
+  title: string;
+  titleAr: string;
+  org: string;
+  orgAr: string;
+  date: string;
+  dateAr: string;
+  summary: string;
+  summaryAr: string;
+  bullets: string[];
+  bulletsAr: string[];
+  color: string;
+  icon: string;
+  logo?: string;
+  contract?: string;
+  contractAr?: string;
+}
 
-function InternshipModal({ onClose }: { onClose: () => void }) {
+const experiences: Experience[] = [
+  {
+    title: "Statistical Enumerator / Field Researcher",
+    titleAr: "باحث ميداني / باحث إحصائي",
+    org: "Department of Statistics and Community Development (DSCD), Government of Sharjah",
+    orgAr: "دائرة الإحصاء والتنمية المجتمعية، حكومة الشارقة",
+    date: "Sep 2026 – Present",
+    dateAr: "سبتمبر 2026 – الآن",
+    contract: "3-month project contract",
+    contractAr: "عقد مشروع لمدة 3 أشهر",
+    summary: "Main contact for a portfolio of companies in the Sharjah Economic Survey.",
+    summaryAr: "جهة الاتصال الرئيسية لمجموعة من الشركات ضمن المسح الاقتصادي لإمارة الشارقة.",
+    color: "#38bdf8",
+    icon: "📊",
+    bullets: [
+      "Act as the main contact for an assigned portfolio of companies across Sharjah, explaining requirements to owners and finance staff until each survey file is closed.",
+      "Collect and validate financial and operational data, including employee headcount, salary breakdowns, purchases and operating expenses.",
+      "Moved data collection from site visits to WhatsApp and email, enforcing deadlines and issuing formal final notices to non-compliant establishments.",
+      "Work with DSCD internal auditors to review, verify and officially close survey files.",
+    ],
+    bulletsAr: [
+      "أعمل جهة الاتصال الرئيسية لمجموعة شركات مكلّف بها في أنحاء الشارقة، وأشرح المتطلبات للمالكين وموظفي الشؤون المالية حتى إغلاق كل ملف للمسح.",
+      "أجمع البيانات المالية والتشغيلية وأتحقق منها، بما في ذلك أعداد الموظفين وتفاصيل الرواتب والمشتريات ومصروفات التشغيل.",
+      "نقلت جمع البيانات من الزيارات الميدانية إلى واتساب والبريد الإلكتروني، مع متابعة المواعيد النهائية وإصدار إشعارات نهائية رسمية للمنشآت غير الملتزمة.",
+      "أعمل مع المدققين الداخليين في الدائرة لمراجعة ملفات المسح والتحقق منها وإغلاقها رسمياً.",
+    ],
+  },
+  {
+    title: "e& (Etisalat) — Bidayati Internship",
+    titleAr: "e& (اتصالات) — تدريب بدايتي",
+    org: "Network Automation & Orchestration Department, Sharjah",
+    orgAr: "قسم أتمتة الشبكات والتنسيق، الشارقة",
+    date: "May – Aug 2026",
+    dateAr: "مايو – أغسطس 2026",
+    summary: "Built NetGuard, an AI-based network intrusion detection system.",
+    summaryAr: "طوّرت NetGuard، وهو نظام لاكتشاف اختراقات الشبكات بالذكاء الاصطناعي.",
+    color: "#e8001c",
+    icon: "🏢",
+    logo: etisalatLogo,
+    bullets: [
+      "Built NetGuard and presented it to the department Director and team leader.",
+      "Prepared and preprocessed 2.8 million network-flow records for model training.",
+      "Analysed live traffic and Wireshark PCAP files.",
+      "Added an AI assistant that writes incident reports using MITRE ATT&CK and NIST guidance.",
+      "Researched and presented NLP, Transformers and RAG to the team leader.",
+    ],
+    bulletsAr: [
+      "طوّرت NetGuard وقدّمته إلى مدير القسم وقائد الفريق.",
+      "جهّزتُ وعالجتُ مسبقاً 2.8 مليون سجل لتدفقات الشبكة لتدريب النموذج.",
+      "حلّلت حركة المرور الحية وملفات Wireshark PCAP.",
+      "أضفت مساعداً للذكاء الاصطناعي يكتب تقارير الحوادث بالاستناد إلى MITRE ATT&CK وإرشادات NIST.",
+      "بحثت في معالجة اللغة الطبيعية وTransformers وRAG وقدّمتها إلى قائد الفريق.",
+    ],
+  },
+];
+
+function ExperienceModal({ experience, onClose }: { experience: Experience; onClose: () => void }) {
   const { lang } = useLang();
-  const bullets = lang === "ar" ? internship.bulletsAr : internship.bullets;
-  const title = lang === "ar" ? internship.titleAr : internship.title;
-  const org = lang === "ar" ? internship.orgAr : internship.org;
+  const bullets = lang === "ar" ? experience.bulletsAr : experience.bullets;
+  const title = lang === "ar" ? experience.titleAr : experience.title;
+  const org = lang === "ar" ? experience.orgAr : experience.org;
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
@@ -575,14 +592,15 @@ function InternshipModal({ onClose }: { onClose: () => void }) {
         background: "rgba(0,0,0,0.88)", backdropFilter: "blur(10px)",
         display: "flex", alignItems: "center", justifyContent: "center",
         padding: "1.5rem", animation: "reveal-up 0.3s ease forwards",
-      }}>
+      }}
+      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div style={{
-        background: "#fff", borderRadius: "24px", maxWidth: "640px", width: "100%",
+        background: "rgba(10,15,30,0.98)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "24px", maxWidth: "640px", width: "100%",
         maxHeight: "88vh", overflowY: "auto",
         boxShadow: "0 40px 80px rgba(0,0,0,0.7)",
       }}>
         <div style={{
-          background: "#e8001c",
+          background: experience.color,
           borderRadius: "24px 24px 0 0", padding: "2rem",
           position: "relative", overflow: "hidden",
         }}>
@@ -593,8 +611,9 @@ function InternshipModal({ onClose }: { onClose: () => void }) {
           }} />
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-center gap-4">
-              <img src={etisalatLogo} alt="e& logo"
-                style={{ width: "64px", height: "64px", objectFit: "contain", filter: "brightness(0) invert(1)" }} />
+              {experience.logo
+                ? <img src={experience.logo} alt="" style={{ width: "64px", height: "64px", objectFit: "contain", filter: "brightness(0) invert(1)" }} />
+                : <span aria-hidden="true" style={{ width: "64px", height: "64px", display: "grid", placeItems: "center", fontSize: "2rem", background: "rgba(255,255,255,0.15)", borderRadius: "16px" }}>{experience.icon}</span>}
               <div>
                 <h2 style={{ color: "#fff", fontWeight: 800, fontSize: "1.2rem", lineHeight: 1.3 }}>{title}</h2>
                 <p style={{ color: "rgba(255,255,255,0.82)", fontSize: "0.8rem", marginTop: "4px" }}>{org}</p>
@@ -608,17 +627,16 @@ function InternshipModal({ onClose }: { onClose: () => void }) {
             }}>✕</button>
           </div>
           <div className="flex flex-wrap gap-2 mt-5">
-            <span style={{ background: "rgba(255,255,255,0.18)", color: "#fff", borderRadius: "999px", padding: "3px 12px", fontSize: "0.72rem", fontWeight: 600 }}>{internship.date}</span>
-            <span style={{ background: "rgba(255,255,255,0.18)", color: "#fff", borderRadius: "999px", padding: "3px 12px", fontSize: "0.72rem", fontWeight: 600 }}>Network Automation & Orchestration</span>
-            <span style={{ background: "rgba(255,255,255,0.18)", color: "#fff", borderRadius: "999px", padding: "3px 12px", fontSize: "0.72rem", fontWeight: 600 }}>AI / ML</span>
+            <span style={{ background: "rgba(255,255,255,0.18)", color: "#fff", borderRadius: "999px", padding: "3px 12px", fontSize: "0.72rem", fontWeight: 600 }}>{lang === "ar" ? experience.dateAr : experience.date}</span>
+            {experience.contract && <span style={{ background: "rgba(255,255,255,0.18)", color: "#fff", borderRadius: "999px", padding: "3px 12px", fontSize: "0.72rem", fontWeight: 600 }}>{lang === "ar" ? experience.contractAr : experience.contract}</span>}
           </div>
         </div>
-        <div style={{ padding: "2rem", background: "#fff" }}>
+        <div style={{ padding: "2rem" }}>
           <ul className="flex flex-col gap-5">
-            {bullets.map((b, i) => (
-              <li key={i} className="flex items-start gap-3 text-sm leading-relaxed" style={{ color: "#1a1a2e" }}>
-                <span style={{ color: "#e8001c", marginTop: "3px", flexShrink: 0, fontSize: "1rem", fontWeight: 700 }}>▸</span>
-                <span style={{ color: "#333" }}>{b}</span>
+            {bullets.map((bullet, i) => (
+              <li key={i} className="flex items-start gap-3 text-sm leading-relaxed" style={{ color: "hsl(215 20% 65%)" }}>
+                <span style={{ color: experience.color, marginTop: "3px", flexShrink: 0, fontSize: "1rem", fontWeight: 700 }}>▸</span>
+                <span>{bullet}</span>
               </li>
             ))}
           </ul>
@@ -628,20 +646,20 @@ function InternshipModal({ onClose }: { onClose: () => void }) {
   );
 }
 
-function InternshipCard() {
+function ExperienceCard({ experience }: { experience: Experience }) {
   const { lang } = useLang();
-  const bullets = lang === "ar" ? internship.bulletsAr : internship.bullets;
   const [open, setOpen] = useState(false);
+  const summary = lang === "ar" ? experience.summaryAr : experience.summary;
   return (
     <>
-      {open && <InternshipModal onClose={() => setOpen(false)} />}
+      {open && <ExperienceModal experience={experience} onClose={() => setOpen(false)} />}
       <div style={{
         borderRadius: "20px", overflow: "hidden",
-        border: "1px solid rgba(232,0,28,0.25)",
-        boxShadow: "0 4px 32px rgba(232,0,28,0.08)",
+        border: `1px solid ${experience.color}40`,
+        boxShadow: `0 4px 32px ${experience.color}12`,
       }}>
         <div style={{
-          background: "#e8001c", padding: "1.5rem 2rem",
+          background: experience.color, padding: "1.5rem 2rem",
           display: "flex", alignItems: "center", justifyContent: "space-between", gap: "1rem", flexWrap: "wrap",
           position: "relative", overflow: "hidden",
         }}>
@@ -651,29 +669,30 @@ function InternshipCard() {
             pointerEvents: "none",
           }} />
           <div className="flex items-center gap-4">
-            <img src={etisalatLogo} alt="e& logo"
-              style={{ width: "52px", height: "52px", objectFit: "contain", filter: "brightness(0) invert(1)", flexShrink: 0 }} />
+            {experience.logo
+              ? <img src={experience.logo} alt="" style={{ width: "52px", height: "52px", objectFit: "contain", filter: "brightness(0) invert(1)", flexShrink: 0 }} />
+              : <span aria-hidden="true" style={{ width: "52px", height: "52px", display: "grid", placeItems: "center", fontSize: "1.6rem", background: "rgba(255,255,255,0.15)", borderRadius: "14px", flexShrink: 0 }}>{experience.icon}</span>}
             <div>
               <h3 style={{ color: "#fff", fontWeight: 800, fontSize: "1.05rem", lineHeight: 1.3 }}>
-                {lang === "ar" ? internship.titleAr : internship.title}
+                {lang === "ar" ? experience.titleAr : experience.title}
               </h3>
               <p style={{ color: "rgba(255,255,255,0.8)", fontSize: "0.78rem", marginTop: "2px" }}>
-                {lang === "ar" ? internship.orgAr : internship.org}
+                {lang === "ar" ? experience.orgAr : experience.org}
               </p>
             </div>
           </div>
           <span style={{ background: "rgba(255,255,255,0.2)", color: "#fff", borderRadius: "999px", padding: "4px 14px", fontSize: "0.72rem", fontWeight: 700, whiteSpace: "nowrap" }}>
-            {internship.date}
+            {lang === "ar" ? experience.dateAr : experience.date}
           </span>
         </div>
         <div style={{ background: "rgba(10,15,30,0.97)", padding: "1.5rem 2rem" }}>
           <p className="text-sm leading-relaxed mb-4" style={{ color: "hsl(215 20% 62%)" }}>
-            <span style={{ color: "#e8001c", fontWeight: 600 }}>▸ </span>{bullets[0]}
+            <span style={{ color: experience.color, fontWeight: 600 }}>▸ </span>{summary}
           </p>
           <button
             onClick={() => setOpen(true)}
             className="text-sm font-semibold flex items-center gap-2 transition-opacity duration-200 hover:opacity-80"
-            style={{ color: "#e8001c", background: "none", border: "none", cursor: "pointer", padding: 0 }}>
+            style={{ color: experience.color, background: "none", border: "none", cursor: "pointer", padding: 0 }}>
             {lang === "ar" ? "اقرأ المزيد" : "Read More"}
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><polyline points="9 18 15 12 9 6" /></svg>
           </button>
@@ -703,13 +722,22 @@ const activities = [
     logo: digitalDubaiLogo, logoBg: "#ffffff", logoFilter: "none",
   },
   {
-    title: "Coding Competitions & CTF", titleAr: "مسابقات البرمجة و CTF",
+    title: "Ajman University IT Club", titleAr: "نادي تقنية المعلومات بجامعة عجمان",
     org: "Ajman University × Dubai Police Academy", orgAr: "جامعة عجمان × أكاديمية شرطة دبي",
-    date: "2024–2025",
-    desc: "Participated in 2 coding battles, 1 hackathon, and 1 CTF — invited to join alongside IT-active peers. No AI, no internet, just raw problem-solving.",
-    descAr: "شاركت في مسابقتي برمجة وهاكاثون وتحدي CTF — بدعوة من الأقران. بدون ذكاء اصطناعي أو إنترنت.",
+    date: "",
+    desc: "Member of the Ajman University IT Club; took part in hackathons, coding battles and CTF competitions with Dubai Police Academy.",
+    descAr: "عضو في نادي تقنية المعلومات بجامعة عجمان؛ شاركت في هاكاثونات ومنافسات برمجة وتحديات CTF مع أكاديمية شرطة دبي.",
     color: "#4ade80", icon: "⚔️",
     logo: null, logoBg: "linear-gradient(135deg, #0a1f0a 0%, #071507 100%)", logoFilter: "none",
+  },
+  {
+    title: "Published Articles (2026)", titleAr: "مقالات منشورة (2026)",
+    org: "LinkedIn & Medium", orgAr: "LinkedIn وMedium",
+    date: "2026",
+    desc: "Wrote articles explaining Transformers and RAG on LinkedIn and Medium.",
+    descAr: "كتبت مقالات تشرح Transformers وRAG ونشرتها على LinkedIn وMedium.",
+    color: "#a78bfa", icon: "✍️",
+    logo: null, logoBg: "linear-gradient(135deg, #1b1030 0%, #0a0a18 100%)", logoFilter: "none",
   },
 ];
 
@@ -721,13 +749,7 @@ const eduItems = [
     logo: ajmanUniversityLogo, logoFilter: "none",
     headerBg: "#ffffff",
     dateTagBg: "rgba(0,0,0,0.08)", dateTagColor: "#333",
-    accentColor: "#b8860b", date: "2022 – Jan 2027", titleKey: "eduAU" as const,
-  },
-  {
-    logo: maarifaSchoolLogo, logoFilter: "none",
-    headerBg: "#ffffff",
-    dateTagBg: "rgba(0,0,0,0.08)", dateTagColor: "#333",
-    accentColor: "#16a34a", date: "2014 – 2022", titleKey: "eduSchool" as const,
+    accentColor: "#b8860b", date: "Sep 2022 – Aug 2026", dateAr: "سبتمبر 2022 – أغسطس 2026", titleKey: "eduAU" as const,
   },
 ];
 
@@ -772,7 +794,7 @@ function EducationCarousel() {
         {...swipe}>
         <div style={{ background: item.headerBg, padding: "1.5rem 2rem", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "1rem", flexWrap: "wrap", borderBottom: "1px solid rgba(0,0,0,0.06)" }}>
           <img src={item.logo} alt={data.title} style={{ height: "56px", maxWidth: "180px", objectFit: "contain", flexShrink: 0 }} />
-          <span style={{ background: item.dateTagBg, color: item.dateTagColor, borderRadius: "999px", padding: "4px 14px", fontSize: "0.72rem", fontWeight: 700, whiteSpace: "nowrap" }}>{item.date}</span>
+          <span style={{ background: item.dateTagBg, color: item.dateTagColor, borderRadius: "999px", padding: "4px 14px", fontSize: "0.72rem", fontWeight: 700, whiteSpace: "nowrap" }}>{lang === "ar" ? item.dateAr : item.date}</span>
         </div>
         <div style={{ background: "rgba(10,15,30,0.97)", padding: "1.5rem 2rem" }}>
           <h3 className="text-white font-bold text-lg mb-1">{data.title}</h3>
@@ -839,7 +861,7 @@ function ActivitiesCarousel() {
                 ? <img src={act.logo} alt={act.title} style={{ height: "44px", maxWidth: "180px", objectFit: "contain", flexShrink: 0 }} />
                 : <div className="flex items-center gap-3"><span style={{ fontSize: "2rem" }}>{act.icon}</span><span style={{ color: "#fff", fontWeight: 700, fontSize: "1rem" }}>{lang === "ar" ? act.titleAr : act.title}</span></div>
               }
-              <span style={{ background: isLight ? "rgba(0,0,0,0.08)" : "rgba(255,255,255,0.15)", color: isLight ? "#333" : "#fff", borderRadius: "999px", padding: "4px 14px", fontSize: "0.72rem", fontWeight: 700, whiteSpace: "nowrap" }}>{act.date}</span>
+              {act.date && <span style={{ background: isLight ? "rgba(0,0,0,0.08)" : "rgba(255,255,255,0.15)", color: isLight ? "#333" : "#fff", borderRadius: "999px", padding: "4px 14px", fontSize: "0.72rem", fontWeight: 700, whiteSpace: "nowrap" }}>{act.date}</span>}
             </div>
           );
         })()}
@@ -920,7 +942,6 @@ export default function Home() {
 
       {/* ── HERO ─────────────────────────────── */}
       <section id="hero" className="min-h-screen flex items-center justify-center px-6 pt-24 pb-16 relative">
-        <GreetingBadge />
         <div className="max-w-5xl mx-auto w-full">
           <div className="mb-6" style={{ opacity: 0, animation: "reveal-up 0.7s 0.1s ease forwards" }}>
             <span className="tag tag-blue px-4 py-1.5">
@@ -965,6 +986,12 @@ export default function Home() {
               </svg>
               <span>LinkedIn</span>
             </a>
+            <a href="https://github.com/MohamadElyoussef" target="_blank" rel="noopener noreferrer" className="btn-ghost">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.05c-3.1.67-3.75-1.32-3.75-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.7 1.15 1.7 1.15.99 1.69 2.6 1.2 3.23.92.1-.72.39-1.2.7-1.48-2.48-.28-5.09-1.24-5.09-5.51 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.06 1.15a10.65 10.65 0 0 1 5.57 0c2.12-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.12 2.96.72.78 1.15 1.78 1.15 3 0 4.28-2.61 5.23-5.1 5.5.4.35.75 1.03.75 2.08V22c0 .29.2.63.77.52A11.1 11.1 0 0 0 12 .9Z" />
+              </svg>
+              <span>GitHub</span>
+            </a>
           </div>
         </div>
       </section>
@@ -986,10 +1013,10 @@ export default function Home() {
             <SectionReveal delay={180}>
               <div className="grid grid-cols-2 gap-4">
                 {[
-                  { label: "Projects", value: "7", color: "#a78bfa", icon: "💻" },
+                  { label: t.stats.projects, value: "6", color: "#a78bfa", icon: "💻" },
+                  { label: t.stats.showcase, value: lang === "ar" ? "الأول" : "1st", color: "#fbbf24", icon: "🏆" },
+                  { label: t.stats.internship, value: lang === "ar" ? "12 أسبوعاً" : "12-week", color: "#fb923c", icon: "🏢" },
                   { label: t.stats.events, value: "5+", color: "#4ade80", icon: "🎯" },
-                  { label: t.stats.year, value: lang === "ar" ? "الرابعة" : "4th", color: "#fb923c", icon: "🎓" },
-                  { label: t.stats.competitions, value: "3+", color: "#60a5fa", icon: "⚔️" },
                 ].map((stat) => (
                   <div key={stat.label} className="glass glass-hover rounded-2xl p-6 text-center">
                     <div className="text-3xl mb-2">{stat.icon}</div>
@@ -1012,7 +1039,7 @@ export default function Home() {
           </SectionReveal>
           <SectionReveal delay={80}>
             <p className="text-xs font-semibold tracking-widest uppercase mb-5" style={{ color: "hsl(215 20% 40%)" }}>{t.skillsCat1}</p>
-            <div className="flex flex-wrap gap-4 mb-14">{languages.map((s) => <SkillIcon key={s.name} {...s} />)}</div>
+            <div className="flex flex-wrap gap-4 mb-14">{networking.map((s) => <SkillIcon key={s.name} {...s} />)}</div>
           </SectionReveal>
           <SectionReveal delay={160}>
             <p className="text-xs font-semibold tracking-widest uppercase mb-5" style={{ color: "hsl(215 20% 40%)" }}>{t.skillsCat2}</p>
@@ -1020,6 +1047,10 @@ export default function Home() {
           </SectionReveal>
           <SectionReveal delay={240}>
             <p className="text-xs font-semibold tracking-widest uppercase mb-5" style={{ color: "hsl(215 20% 40%)" }}>{t.skillsCat3}</p>
+            <div className="flex flex-wrap gap-4 mb-14">{programmingAI.map((s) => <SkillIcon key={s.name} {...s} />)}</div>
+          </SectionReveal>
+          <SectionReveal delay={320}>
+            <p className="text-xs font-semibold tracking-widest uppercase mb-5" style={{ color: "hsl(215 20% 40%)" }}>{t.skillsCat4}</p>
             <div className="flex flex-wrap gap-4">{platforms.map((s) => <SkillIcon key={s.name} {...s} />)}</div>
           </SectionReveal>
         </div>
@@ -1030,6 +1061,15 @@ export default function Home() {
         <div className="max-w-5xl mx-auto">
           <SectionReveal><h2 className="section-title mb-14">{t.projectsTitle}</h2></SectionReveal>
           <SectionReveal delay={80}><ProjectCarousel onReadMore={setSelectedProject} /></SectionReveal>
+          <SectionReveal delay={160}>
+            <p className="mt-10 text-sm" style={{ color: "hsl(215 20% 55%)" }}>
+              <span className="font-semibold text-white">{t.otherProjects}: </span>
+              <a href="https://noor-ashy.vercel.app/" target="_blank" rel="noopener noreferrer"
+                className="underline underline-offset-4 hover:text-blue-300 transition-colors">
+                {lang === "ar" ? "Noor — تطبيق ويب ثنائي اللغة (العربية والإنجليزية)" : "Noor — bilingual Arabic/English web app"}
+              </a>
+            </p>
+          </SectionReveal>
         </div>
       </section>
 
@@ -1037,7 +1077,20 @@ export default function Home() {
       <section id="experience" className="py-24 px-6">
         <div className="max-w-3xl mx-auto">
           <SectionReveal><h2 className="section-title mb-14">{t.experienceTitle}</h2></SectionReveal>
-          <SectionReveal delay={80}><InternshipCard /></SectionReveal>
+          <div className="relative ml-3 pl-7 space-y-8" style={{ borderLeft: "1px solid rgba(255,255,255,0.12)" }}>
+            {experiences.map((experience, index) => (
+              <SectionReveal key={experience.title} delay={80 + index * 100}>
+                <div className="relative">
+                  <span aria-hidden="true" style={{
+                    position: "absolute", left: "-35px", top: "28px", width: "15px", height: "15px",
+                    borderRadius: "50%", background: experience.color,
+                    border: "3px solid #080c18", boxShadow: `0 0 14px ${experience.color}80`,
+                  }} />
+                  <ExperienceCard experience={experience} />
+                </div>
+              </SectionReveal>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -1110,6 +1163,14 @@ export default function Home() {
                   </svg>
                 </a>
               </div>
+              <div className="mt-8 flex flex-col gap-3 text-sm" style={{ color: "hsl(215 20% 60%)" }}>
+                <a href="mailto:mohamadelyoussef08@gmail.com" className="transition-colors hover:text-blue-300">
+                  <span className="mr-2">{t.email}:</span>mohamadelyoussef08@gmail.com
+                </a>
+                <a href="tel:+971569761028" className="transition-colors hover:text-blue-300">
+                  <span className="mr-2">{t.phone}:</span>+971 56 976 1028
+                </a>
+              </div>
             </SectionReveal>
 
             {/* Contact form */}
@@ -1134,18 +1195,18 @@ export default function Home() {
                 </div>
                 {sendError === "email" && (
                   <p className="text-xs" style={{ color: "#f87171" }}>
-                    ⚠ Please enter a valid email address (e.g. name@example.com).
+                    ⚠ {t.invalidEmail}
                   </p>
                 )}
                 {sendError === "failed" && (
                   <p className="text-xs" style={{ color: "#f87171" }}>
-                    Failed to send — please try again or reach out on LinkedIn.
+                    {t.sendFailed}
                   </p>
                 )}
                 <button type="submit" disabled={sending}
                   className="btn-primary w-full justify-center"
                   style={{ borderRadius: "12px", background: sent ? "linear-gradient(135deg,#4ade80,#22c55e)" : undefined, transition: "background 0.4s ease", opacity: sending ? 0.7 : 1 }}>
-                  <span>{sending ? "Sending..." : sent ? t.sentBtn : t.sendBtn}</span>
+                  <span>{sending ? t.sendingBtn : sent ? t.sentBtn : t.sendBtn}</span>
                   {sent
                     ? <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><polyline points="20 6 9 17 4 12" /></svg>
                     : <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" /></svg>}

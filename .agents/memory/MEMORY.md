@@ -1,1 +1,2 @@
 - [Filtered portfolio installs](filtered-portfolio-installs.md) — install the portfolio workspace subset when API codegen packages are blocked but the frontend alone is needed.
+- [Portfolio skill icons](portfolio-skill-icons.md) — prefer local assets or inline marks over external logo CDNs for reliable skill tiles.
