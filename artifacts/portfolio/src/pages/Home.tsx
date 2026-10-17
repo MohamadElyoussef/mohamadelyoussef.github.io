@@ -4,20 +4,14 @@ import CertCarousel from "../components/CertCarousel";
 import SectionReveal from "../components/SectionReveal";
 import { useLang } from "@/context/LanguageContext";
 
-/* ── skill tool images ─────────────────────────────── */
-import burpSuiteImg from "@assets/image_1776177932441.png";
-import metasploitImg from "@assets/image_1776178106682.png";
-import wiresharkImg from "@assets/image_1776178214492.png";
-import nessusImg from "@assets/image_1776178242133.png";
-import kaliImg from "@assets/image_1776178252361.png";
-import ciscoImg from "@assets/image_1776178352842.png";
-import virtualBoxImg from "@assets/image_1776178460918.png";
-
 /* ── project screenshots ───────────────────────────── */
 import carCareImg from "@assets/image_1782291131170.png";
 import cybersecLabsImg from "@assets/image_1776184060375.png";
 import technovaImg from "@assets/image_1776185726315.png";
 import uniclassImg from "@assets/uniclassImg.png";
+import netguardOverviewImg from "@assets/netguard-overview.png";
+import dscdLogo from "@assets/dscd-logo.svg";
+import mediumLogo from "@assets/medium-logo.png";
 import etisalatLogo from "@assets/etisalat_logo.png";
 import ajmanUniversityLogo from "@assets/ajman_university_logo.png";
 import gitexLogo from "@assets/gitex_logo.png";
@@ -43,41 +37,41 @@ function useSwipe(onLeft: () => void, onRight: () => void) {
    SKILLS
 ───────────────────────────────────────────── */
 const programmingAI = [
-  { name: "Python", icon: "text:Py", color: "#fbbf24" },
-  { name: "Java", icon: "text:Java", color: "#f97316" },
-  { name: "SQL", icon: "text:SQL", color: "#34d399" },
-  { name: "Local LLMs (Ollama)", icon: "text:LLM", color: "#e2e8f0" },
-  { name: "RAG", icon: "text:RAG", color: "#60a5fa" },
-  { name: "LangChain", icon: "text:LC", color: "#60a5fa" },
-  { name: "Machine Learning", icon: "text:ML", color: "#fb923c" },
+  { name: "Python", icon: "code", color: "#fbbf24" },
+  { name: "Java", icon: "coffee", color: "#fb923c" },
+  { name: "SQL", icon: "database", color: "#38bdf8" },
+  { name: "Local LLMs (Ollama)", icon: "brain", color: "#d8b4fe" },
+  { name: "RAG", icon: "file-search", color: "#60a5fa" },
+  { name: "LangChain", icon: "link", color: "#34d399" },
+  { name: "Machine Learning", icon: "chart", color: "#fb7185" },
 ];
 const securityTools = [
-  { name: "Kali Linux", icon: kaliImg, color: "#4ade80" },
-  { name: "Nmap", icon: "text:N", color: "#4ade80" },
-  { name: "Metasploit", icon: metasploitImg, color: "#f87171" },
-  { name: "Burp Suite", icon: burpSuiteImg, color: "#f97316" },
-  { name: "Nessus", icon: nessusImg, color: "#34d399" },
-  { name: "MITRE ATT&CK", icon: "text:ATT&CK", color: "#e2e8f0" },
+  { name: "Kali Linux", icon: "terminal", color: "#4ade80" },
+  { name: "Nmap", icon: "radar", color: "#22d3ee" },
+  { name: "Metasploit", icon: "shield-alert", color: "#fb7185" },
+  { name: "Burp Suite", icon: "bug", color: "#fb923c" },
+  { name: "Nessus", icon: "scan-eye", color: "#a78bfa" },
+  { name: "MITRE ATT&CK", icon: "crosshair", color: "#f87171" },
 ];
 const networking = [
-  { name: "TCP/IP & OSI", icon: "text:OSI", color: "#60a5fa" },
-  { name: "Subnetting & VLSM", icon: "text:VLSM", color: "#60a5fa" },
-  { name: "VLANs", icon: ciscoImg, color: "#818cf8" },
-  { name: "Routing & Switching", icon: ciscoImg, color: "#818cf8" },
-  { name: "HSRP", icon: ciscoImg, color: "#818cf8" },
-  { name: "QoS", icon: ciscoImg, color: "#818cf8" },
-  { name: "Cisco IOS CLI", icon: ciscoImg, color: "#818cf8" },
-  { name: "Cisco Packet Tracer", icon: ciscoImg, color: "#818cf8" },
-  { name: "Wireshark", icon: wiresharkImg, color: "#60a5fa" },
+  { name: "TCP/IP & OSI", icon: "network", color: "#38bdf8" },
+  { name: "Subnetting & VLSM", icon: "branch", color: "#a78bfa" },
+  { name: "VLANs", icon: "layers", color: "#818cf8" },
+  { name: "Routing & Switching", icon: "route", color: "#34d399" },
+  { name: "HSRP", icon: "shield-check", color: "#facc15" },
+  { name: "QoS", icon: "gauge", color: "#fb923c" },
+  { name: "Cisco IOS CLI", icon: "square-terminal", color: "#22c55e" },
+  { name: "Cisco Packet Tracer", icon: "workflow", color: "#06b6d4" },
+  { name: "Wireshark", icon: "waves", color: "#60a5fa" },
 ];
 const platforms = [
-  { name: "Linux", icon: "text:LIN", color: "#e2e8f0" },
-  { name: "Windows", icon: "text:Win", color: "#60a5fa" },
-  { name: "AWS", icon: "text:AWS", color: "#fb923c" },
-  { name: "GitHub", icon: "text:GH", color: "#e2e8f0" },
-  { name: "VirtualBox", icon: virtualBoxImg, color: "#3b82f6" },
-  { name: "FastAPI", icon: "text:API", color: "#34d399" },
-  { name: "PostgreSQL", icon: "text:DB", color: "#60a5fa" },
+  { name: "Linux", icon: "command", color: "#facc15" },
+  { name: "Windows", icon: "panels", color: "#38bdf8" },
+  { name: "AWS", icon: "cloud-cog", color: "#fb923c" },
+  { name: "GitHub", icon: "github", color: "#f4f4f5" },
+  { name: "VirtualBox", icon: "box", color: "#60a5fa" },
+  { name: "FastAPI", icon: "zap", color: "#34d399" },
+  { name: "PostgreSQL", icon: "server-cog", color: "#60a5fa" },
 ];
 
 /* ─────────────────────────────────────────────
@@ -110,7 +104,7 @@ const projects: Project[] = [
     skills: [],
     date: "Summer 2026 · e& internship", dateAr: "صيف 2026 · تدريب e&",
     gradient: "linear-gradient(135deg, rgba(96,165,250,0.15) 0%, rgba(10,15,30,0.95) 100%)",
-    iconBg: "rgba(96,165,250,0.18)", screenshot: cybersecLabsImg,
+    iconBg: "rgba(96,165,250,0.18)", screenshot: netguardOverviewImg,
     bullets: [
       "Classifies network traffic as normal or as one of 14 attack types.",
       "Prepared and preprocessed a dataset of 2.8 million network-flow records for training.",
@@ -512,6 +506,8 @@ interface Experience {
   color: string;
   icon: string;
   logo?: string;
+  logoBackground?: string;
+  logoFilter?: string;
   contract?: string;
   contractAr?: string;
 }
@@ -530,6 +526,9 @@ const experiences: Experience[] = [
     summaryAr: "جهة الاتصال الرئيسية لمجموعة من الشركات ضمن المسح الاقتصادي لإمارة الشارقة.",
     color: "#38bdf8",
     icon: "📊",
+    logo: dscdLogo,
+    logoBackground: "#ffffff",
+    logoFilter: "none",
     bullets: [
       "Act as the main contact for an assigned portfolio of companies across Sharjah, explaining requirements to owners and finance staff until each survey file is closed.",
       "Collect and validate financial and operational data, including employee headcount, salary breakdowns, purchases and operating expenses.",
@@ -572,6 +571,39 @@ const experiences: Experience[] = [
   },
 ];
 
+function ExperienceLogoMark({ experience, size }: { experience: Experience; size: number }) {
+  if (!experience.logo) {
+    return (
+      <span aria-hidden="true" style={{
+        width: size, height: size, display: "grid", placeItems: "center",
+        fontSize: size * 0.5, background: "rgba(255,255,255,0.15)",
+        borderRadius: size * 0.23, flexShrink: 0,
+      }}>
+        {experience.icon}
+      </span>
+    );
+  }
+
+  const hasLogoBackground = Boolean(experience.logoBackground);
+  return (
+    <span aria-hidden="true" style={{
+      width: hasLogoBackground ? size * 2.3 : size,
+      height: size,
+      padding: hasLogoBackground ? Math.max(5, size * 0.08) : 0,
+      display: "grid",
+      placeItems: "center",
+      background: experience.logoBackground ?? "transparent",
+      borderRadius: size * 0.2,
+      flexShrink: 0,
+    }}>
+      <img src={experience.logo} alt="" style={{
+        width: "100%", height: "100%", objectFit: "contain",
+        filter: experience.logoFilter ?? "brightness(0) invert(1)",
+      }} />
+    </span>
+  );
+}
+
 function ExperienceModal({ experience, onClose }: { experience: Experience; onClose: () => void }) {
   const { lang } = useLang();
   const bullets = lang === "ar" ? experience.bulletsAr : experience.bullets;
@@ -611,9 +643,7 @@ function ExperienceModal({ experience, onClose }: { experience: Experience; onCl
           }} />
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-center gap-4">
-              {experience.logo
-                ? <img src={experience.logo} alt="" style={{ width: "64px", height: "64px", objectFit: "contain", filter: "brightness(0) invert(1)" }} />
-                : <span aria-hidden="true" style={{ width: "64px", height: "64px", display: "grid", placeItems: "center", fontSize: "2rem", background: "rgba(255,255,255,0.15)", borderRadius: "16px" }}>{experience.icon}</span>}
+              <ExperienceLogoMark experience={experience} size={64} />
               <div>
                 <h2 style={{ color: "#fff", fontWeight: 800, fontSize: "1.2rem", lineHeight: 1.3 }}>{title}</h2>
                 <p style={{ color: "rgba(255,255,255,0.82)", fontSize: "0.8rem", marginTop: "4px" }}>{org}</p>
@@ -669,9 +699,7 @@ function ExperienceCard({ experience }: { experience: Experience }) {
             pointerEvents: "none",
           }} />
           <div className="flex items-center gap-4">
-            {experience.logo
-              ? <img src={experience.logo} alt="" style={{ width: "52px", height: "52px", objectFit: "contain", filter: "brightness(0) invert(1)", flexShrink: 0 }} />
-              : <span aria-hidden="true" style={{ width: "52px", height: "52px", display: "grid", placeItems: "center", fontSize: "1.6rem", background: "rgba(255,255,255,0.15)", borderRadius: "14px", flexShrink: 0 }}>{experience.icon}</span>}
+            <ExperienceLogoMark experience={experience} size={52} />
             <div>
               <h3 style={{ color: "#fff", fontWeight: 800, fontSize: "1.05rem", lineHeight: 1.3 }}>
                 {lang === "ar" ? experience.titleAr : experience.title}
@@ -702,7 +730,24 @@ function ExperienceCard({ experience }: { experience: Experience }) {
   );
 }
 
-const activities = [
+interface Activity {
+  title: string;
+  titleAr: string;
+  org: string;
+  orgAr: string;
+  date: string;
+  desc: string;
+  descAr: string;
+  color: string;
+  icon: string;
+  logo: string | null;
+  logoBg: string;
+  logoFilter?: string;
+  logoShape?: "medium";
+  link?: { url: string; label: string; labelAr: string };
+}
+
+const activities: Activity[] = [
   {
     title: "GITEX Global 2025", titleAr: "جيتكس جلوبال 2025",
     org: "World's Largest Tech & Startup Show", orgAr: "أكبر معرض تقني وشركات ناشئة في العالم",
@@ -728,16 +773,21 @@ const activities = [
     desc: "Member of the Ajman University IT Club; took part in hackathons, coding battles and CTF competitions with Dubai Police Academy.",
     descAr: "عضو في نادي تقنية المعلومات بجامعة عجمان؛ شاركت في هاكاثونات ومنافسات برمجة وتحديات CTF مع أكاديمية شرطة دبي.",
     color: "#4ade80", icon: "⚔️",
-    logo: null, logoBg: "linear-gradient(135deg, #0a1f0a 0%, #071507 100%)", logoFilter: "none",
+    logo: ajmanUniversityLogo, logoBg: "#ffffff", logoFilter: "none",
   },
   {
     title: "Published Articles (2026)", titleAr: "مقالات منشورة (2026)",
-    org: "LinkedIn & Medium", orgAr: "LinkedIn وMedium",
+    org: "Medium", orgAr: "Medium",
     date: "2026",
     desc: "Wrote articles explaining Transformers and RAG on LinkedIn and Medium.",
     descAr: "كتبت مقالات تشرح Transformers وRAG ونشرتها على LinkedIn وMedium.",
     color: "#a78bfa", icon: "✍️",
-    logo: null, logoBg: "linear-gradient(135deg, #1b1030 0%, #0a0a18 100%)", logoFilter: "none",
+    logo: mediumLogo, logoBg: "#000000", logoFilter: "none", logoShape: "medium",
+    link: {
+      url: "https://medium.com/@m7mdelyoussef",
+      label: "Read articles on Medium",
+      labelAr: "اقرأ المقالات على Medium",
+    },
   },
 ];
 
@@ -755,60 +805,20 @@ const eduItems = [
 
 function EducationCarousel() {
   const { lang, t } = useLang();
-  const [current, setCurrent] = useState(0);
-  const [animating, setAnimating] = useState(false);
-  const [dir, setDir] = useState<"left" | "right">("right");
-
-  const go = (d: "left" | "right") => {
-    if (animating) return;
-    setDir(d);
-    setAnimating(true);
-    setTimeout(() => {
-      setCurrent((c) => d === "right" ? (c + 1) % eduItems.length : (c - 1 + eduItems.length) % eduItems.length);
-      setAnimating(false);
-    }, 300);
-  };
-
-  const swipe = useSwipe(() => go("right"), () => go("left"));
-  const item = eduItems[current];
+  const item = eduItems[0];
   const data = t[item.titleKey];
 
   return (
-    <div>
-      <div className="flex items-center justify-between mb-6">
-        <span className="text-sm font-mono" style={{ color: "hsl(215 20% 45%)" }}>
-          {String(current + 1).padStart(2, "0")} / {String(eduItems.length).padStart(2, "0")}
-        </span>
-        <div className="flex gap-3">
-          <button className="carousel-btn" onClick={() => go("left")}>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><polyline points="15 18 9 12 15 6" /></svg>
-          </button>
-          <button className="carousel-btn" onClick={() => go("right")}>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><polyline points="9 18 15 12 9 6" /></svg>
-          </button>
-        </div>
+    <div
+      style={{ borderRadius: "20px", overflow: "hidden", border: "1px solid rgba(255,255,255,0.08)", boxShadow: "0 4px 32px rgba(0,0,0,0.3)" }}>
+      <div style={{ background: item.headerBg, padding: "1.5rem 2rem", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "1rem", flexWrap: "wrap", borderBottom: "1px solid rgba(0,0,0,0.06)" }}>
+        <img src={item.logo} alt="Ajman University" style={{ height: "56px", maxWidth: "180px", objectFit: "contain", flexShrink: 0 }} />
+        <span style={{ background: item.dateTagBg, color: item.dateTagColor, borderRadius: "999px", padding: "4px 14px", fontSize: "0.72rem", fontWeight: 700, whiteSpace: "nowrap" }}>{lang === "ar" ? item.dateAr : item.date}</span>
       </div>
-      <div
-        className={`transition-all duration-300 ${animating ? (dir === "right" ? "opacity-0 translate-x-6" : "opacity-0 -translate-x-6") : "opacity-100 translate-x-0"}`}
-        style={{ borderRadius: "20px", overflow: "hidden", border: "1px solid rgba(255,255,255,0.08)", boxShadow: "0 4px 32px rgba(0,0,0,0.3)" }}
-        {...swipe}>
-        <div style={{ background: item.headerBg, padding: "1.5rem 2rem", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "1rem", flexWrap: "wrap", borderBottom: "1px solid rgba(0,0,0,0.06)" }}>
-          <img src={item.logo} alt={data.title} style={{ height: "56px", maxWidth: "180px", objectFit: "contain", flexShrink: 0 }} />
-          <span style={{ background: item.dateTagBg, color: item.dateTagColor, borderRadius: "999px", padding: "4px 14px", fontSize: "0.72rem", fontWeight: 700, whiteSpace: "nowrap" }}>{lang === "ar" ? item.dateAr : item.date}</span>
-        </div>
-        <div style={{ background: "rgba(10,15,30,0.97)", padding: "1.5rem 2rem" }}>
-          <h3 className="text-white font-bold text-lg mb-1">{data.title}</h3>
-          <p className="text-sm font-semibold mb-3" style={{ color: item.accentColor }}>{data.deg}</p>
-          <p className="text-sm leading-relaxed" style={{ color: "hsl(215 20% 60%)" }}>{data.desc}</p>
-        </div>
-      </div>
-      <div className="flex gap-2 mt-5 justify-center">
-        {eduItems.map((it, i) => (
-          <button key={i} onClick={() => { setDir(i > current ? "right" : "left"); setCurrent(i); }}
-            className="transition-all duration-300"
-            style={{ width: i === current ? "24px" : "8px", height: "8px", borderRadius: "4px",
-              background: i === current ? it.accentColor : "rgba(255,255,255,0.18)", border: "none", cursor: "pointer" }} />
-        ))}
+      <div style={{ background: "rgba(10,15,30,0.97)", padding: "1.5rem 2rem" }}>
+        <h3 className="text-white font-bold text-lg mb-1">{data.title}</h3>
+        <p className="text-sm font-semibold mb-3" style={{ color: item.accentColor }}>{data.deg}</p>
+        <p className="text-sm leading-relaxed" style={{ color: "hsl(215 20% 60%)" }}>{data.desc}</p>
       </div>
     </div>
   );
@@ -858,7 +868,19 @@ function ActivitiesCarousel() {
             <div style={{ background: act.logoBg, padding: "1.25rem 2rem", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "1rem", flexWrap: "wrap", borderBottom: isLight ? "1px solid rgba(0,0,0,0.08)" : "none", position: "relative", overflow: "hidden" }}>
               {!isLight && <div style={{ position: "absolute", inset: 0, opacity: 0.06, backgroundImage: "radial-gradient(circle at 90% 10%, #fff 0%, transparent 55%)", pointerEvents: "none" }} />}
               {act.logo
-                ? <img src={act.logo} alt={act.title} style={{ height: "44px", maxWidth: "180px", objectFit: "contain", flexShrink: 0 }} />
+                ? <img
+                    src={act.logo}
+                    alt={act.title}
+                    className={act.logoShape === "medium" ? "medium-logo-mark" : undefined}
+                    style={{
+                      height: "44px",
+                      width: act.logoShape === "medium" ? "44px" : undefined,
+                      maxWidth: "180px",
+                      objectFit: "contain",
+                      flexShrink: 0,
+                      filter: act.logoFilter ?? "none",
+                    }}
+                  />
                 : <div className="flex items-center gap-3"><span style={{ fontSize: "2rem" }}>{act.icon}</span><span style={{ color: "#fff", fontWeight: 700, fontSize: "1rem" }}>{lang === "ar" ? act.titleAr : act.title}</span></div>
               }
               {act.date && <span style={{ background: isLight ? "rgba(0,0,0,0.08)" : "rgba(255,255,255,0.15)", color: isLight ? "#333" : "#fff", borderRadius: "999px", padding: "4px 14px", fontSize: "0.72rem", fontWeight: 700, whiteSpace: "nowrap" }}>{act.date}</span>}
@@ -869,6 +891,18 @@ function ActivitiesCarousel() {
           {act.logo && <h3 className="text-white font-bold text-lg mb-1">{lang === "ar" ? act.titleAr : act.title}</h3>}
           <p className="text-sm font-semibold mb-3" style={{ color: act.color }}>{lang === "ar" ? act.orgAr : act.org}</p>
           <p className="text-sm leading-relaxed" style={{ color: "hsl(215 20% 60%)" }}>{lang === "ar" ? act.descAr : act.desc}</p>
+          {act.link && (
+            <a
+              href={act.link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 mt-5 text-sm font-semibold transition-opacity hover:opacity-80"
+              style={{ color: act.color }}
+            >
+              {lang === "ar" ? act.link.labelAr : act.link.label}
+              <span aria-hidden="true">↗</span>
+            </a>
+          )}
         </div>
       </div>
       <div className="flex gap-2 mt-5 justify-center">
@@ -1162,13 +1196,15 @@ export default function Home() {
                     <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
                   </svg>
                 </a>
-              </div>
-              <div className="mt-8 flex flex-col gap-3 text-sm" style={{ color: "hsl(215 20% 60%)" }}>
-                <a href="mailto:mohamadelyoussef08@gmail.com" className="transition-colors hover:text-blue-300">
-                  <span className="mr-2">{t.email}:</span>mohamadelyoussef08@gmail.com
-                </a>
-                <a href="tel:+971569761028" className="transition-colors hover:text-blue-300">
-                  <span className="mr-2">{t.phone}:</span>+971 56 976 1028
+                <a
+                  href="https://medium.com/@m7mdelyoussef"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Medium"
+                  aria-label="Medium"
+                  className="medium-social-link"
+                >
+                  <img src={mediumLogo} alt="" className="medium-logo-mark" />
                 </a>
               </div>
             </SectionReveal>

@@ -1,4 +1,11 @@
 import { useState, useCallback } from "react";
+import type { LucideIcon } from "lucide-react";
+import {
+  Network, GitBranch, Layers, Route, ShieldCheck, Gauge, SquareTerminal, Workflow, Waves,
+  Terminal, Radar, ShieldAlert, Bug, ScanEye, Crosshair,
+  Code2, Coffee, Database, BrainCircuit, FileSearch, Link2, ChartNoAxesCombined,
+  Command, PanelsTopLeft, CloudCog, Github, Box, Zap, ServerCog, CircleHelp,
+} from "lucide-react";
 
 interface SkillIconProps {
   name: string;
@@ -6,10 +13,42 @@ interface SkillIconProps {
   color?: string;
 }
 
+const skillIcons: Record<string, LucideIcon> = {
+  network: Network,
+  branch: GitBranch,
+  layers: Layers,
+  route: Route,
+  "shield-check": ShieldCheck,
+  gauge: Gauge,
+  "square-terminal": SquareTerminal,
+  workflow: Workflow,
+  waves: Waves,
+  terminal: Terminal,
+  radar: Radar,
+  "shield-alert": ShieldAlert,
+  bug: Bug,
+  "scan-eye": ScanEye,
+  crosshair: Crosshair,
+  code: Code2,
+  coffee: Coffee,
+  database: Database,
+  brain: BrainCircuit,
+  "file-search": FileSearch,
+  link: Link2,
+  chart: ChartNoAxesCombined,
+  command: Command,
+  panels: PanelsTopLeft,
+  "cloud-cog": CloudCog,
+  github: Github,
+  box: Box,
+  zap: Zap,
+  "server-cog": ServerCog,
+};
+
 export default function SkillIcon({ name, icon, color = "#60a5fa" }: SkillIconProps) {
   const [visible, setVisible] = useState(false);
   const [animating, setAnimating] = useState(false);
-  const textMark = icon.startsWith("text:") ? icon.slice(5) : null;
+  const Icon = skillIcons[icon] ?? CircleHelp;
 
   const handleClick = useCallback(() => {
     if (animating) return;
@@ -22,43 +61,22 @@ export default function SkillIcon({ name, icon, color = "#60a5fa" }: SkillIconPr
   }, [animating]);
 
   return (
-    <div
+    <button
+      type="button"
+      aria-label={name}
       className={`skill-icon-btn ${visible ? "tooltip-visible" : ""}`}
       onClick={handleClick}
       onMouseEnter={() => setVisible(true)}
       onMouseLeave={() => { if (!animating) setVisible(false); }}
+      onFocus={() => setVisible(true)}
+      onBlur={() => { if (!animating) setVisible(false); }}
       style={{ "--skill-color": color } as React.CSSProperties}
     >
-      <div className="skill-tooltip">{name}</div>
-      {textMark ? (
-        <span aria-hidden="true" style={{
-          width: 38, height: 38, display: "flex", alignItems: "center", justifyContent: "center",
-          color, fontSize: textMark.length > 4 ? "0.58rem" : "0.8rem", fontWeight: 800,
-          fontFamily: "monospace", letterSpacing: "-0.04em", textAlign: "center",
-        }}>
-          {textMark}
-        </span>
-      ) : (
-        <img
-          src={icon}
-          alt={name}
-          width={38}
-          height={38}
-          style={{ objectFit: "contain", filter: "drop-shadow(0 0 6px rgba(255,255,255,0.1))" }}
-          loading="lazy"
-          onError={(e) => {
-            const target = e.currentTarget;
-            target.style.display = "none";
-            const parent = target.parentElement;
-            if (parent) {
-              const span = document.createElement("span");
-              span.textContent = name.slice(0, 2).toUpperCase();
-              span.style.cssText = `font-size:1rem;font-weight:700;color:${color};font-family:monospace;`;
-              parent.appendChild(span);
-            }
-          }}
-        />
-      )}
-    </div>
+      <span className="skill-tooltip" aria-hidden="true">{name}</span>
+      <span className="skill-icon-glyph" aria-hidden="true">
+        <Icon size={30} strokeWidth={1.8} />
+      </span>
+      <span className="skill-icon-status" aria-hidden="true" />
+    </button>
   );
 }

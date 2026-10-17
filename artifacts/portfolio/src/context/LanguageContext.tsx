@@ -40,8 +40,6 @@ const en = {
   sendFailed: "Failed to send — please try again or reach out on LinkedIn.",
   otherProjects: "Other projects",
   publishedArticles: "Published Articles (2026)",
-  email: "Email",
-  phone: "Phone",
   footer: "©ME(Mohamad Elyoussef)2026",
 };
 
@@ -83,8 +81,6 @@ const ar = {
   sendFailed: "تعذّر الإرسال — يرجى المحاولة مجدداً أو التواصل معي عبر LinkedIn.",
   otherProjects: "مشاريع أخرى",
   publishedArticles: "مقالات منشورة (2026)",
-  email: "البريد الإلكتروني",
-  phone: "الهاتف",
   footer: "©ME(محمد اليوسف)2026",
 };
 

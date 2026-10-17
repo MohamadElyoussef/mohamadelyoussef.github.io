@@ -13,13 +13,24 @@ interface Cert {
   id?: string;
   accentColor: string;
   logo: string;
+  logoBg?: string;
+  logoFilter?: string;
   year?: string;
   status?: string;
   statusAr?: string;
 }
 
 const certs: Cert[] = [
-  { title: "Cisco CCNA 200-301", titleAr: "Cisco CCNA 200-301", accentColor: "#1f70c1", logo: ciscoLogo, status: "In progress", statusAr: "قيد الدراسة" },
+  {
+    title: "Cisco CCNA 200-301",
+    titleAr: "Cisco CCNA 200-301",
+    accentColor: "#84cc16",
+    logoBg: "linear-gradient(135deg, #facc15 0%, #22c55e 100%)",
+    logoFilter: "brightness(0) invert(1)",
+    logo: ciscoLogo,
+    status: "In progress",
+    statusAr: "قيد الدراسة",
+  },
   { title: "Google Cybersecurity Professional Certificate", titleAr: "شهادة Google الاحترافية في الأمن السيبراني", issuer: "Google / Coursera", issuerAr: "Google / Coursera", id: "0HVUQ3HGHMMB", accentColor: "#4285f4", logo: googleLogo, year: "Dec 2025" },
   { title: "ISC2 Certified in Cybersecurity (CC) Course", titleAr: "دورة ISC2 المعتمدة في الأمن السيبراني (CC)", issuer: "Coursera", issuerAr: "Coursera", accentColor: "#4a9f5c", logo: isc2Logo },
   { title: "AWS Academy Graduate — Cloud Foundations & Cloud Operations", titleAr: "خريج أكاديمية AWS — أساسيات السحابة وعملياتها", issuer: "AWS Academy", issuerAr: "أكاديمية AWS", accentColor: "#f90", logo: awsLogo, year: "2025" },
@@ -65,7 +76,7 @@ export default function CertCarousel() {
           {certs.map((_, i) => (
             <button key={i} onClick={() => { setDir(i > current ? "right" : "left"); setCurrent(i); }}
               style={{ width: i === current ? 22 : 8, height: 8, borderRadius: 4,
-                background: i === current ? "#60a5fa" : "rgba(255,255,255,0.18)", border: "none", cursor: "pointer",
+                background: i === current ? certs[current].accentColor : "rgba(255,255,255,0.18)", border: "none", cursor: "pointer",
                 transition: "all 0.3s" }} />
           ))}
         </div>
@@ -90,8 +101,8 @@ export default function CertCarousel() {
           <div className="p-8">
             <div className="flex items-start gap-5 mb-6">
               <div className="flex-shrink-0 w-16 h-16 rounded-xl flex items-center justify-center"
-                style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.08)" }}>
-                <img src={cert.logo} alt={cert.issuer} style={{ width: 44, height: 44, objectFit: "contain", borderRadius: 6 }} />
+                style={{ background: cert.logoBg ?? "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.08)" }}>
+                <img src={cert.logo} alt={cert.issuer ?? cert.title} style={{ width: 44, height: 44, objectFit: "contain", borderRadius: 6, filter: cert.logoFilter }} />
               </div>
               <div>
                 <p className="text-white font-bold text-base leading-snug mb-1">{certTitle(cert)}</p>
