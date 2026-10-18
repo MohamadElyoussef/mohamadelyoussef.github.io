@@ -508,6 +508,7 @@ interface Experience {
   logo?: string;
   logoBackground?: string;
   logoFilter?: string;
+  lightHeader?: boolean;
   contract?: string;
   contractAr?: string;
 }
@@ -524,11 +525,12 @@ const experiences: Experience[] = [
     contractAr: "عقد مشروع لمدة 3 أشهر",
     summary: "Main contact for a portfolio of companies in the Sharjah Economic Survey.",
     summaryAr: "جهة الاتصال الرئيسية لمجموعة من الشركات ضمن المسح الاقتصادي لإمارة الشارقة.",
-    color: "#38bdf8",
+    color: "#ffffff",
     icon: "📊",
     logo: dscdLogo,
     logoBackground: "#ffffff",
     logoFilter: "none",
+    lightHeader: true,
     bullets: [
       "Act as the main contact for an assigned portfolio of companies across Sharjah, explaining requirements to owners and finance staff until each survey file is closed.",
       "Collect and validate financial and operational data, including employee headcount, salary breakdowns, purchases and operating expenses.",
@@ -609,6 +611,9 @@ function ExperienceModal({ experience, onClose }: { experience: Experience; onCl
   const bullets = lang === "ar" ? experience.bulletsAr : experience.bullets;
   const title = lang === "ar" ? experience.titleAr : experience.title;
   const org = lang === "ar" ? experience.orgAr : experience.org;
+  const headerTextColor = experience.lightHeader ? "#111827" : "#fff";
+  const headerMutedColor = experience.lightHeader ? "#475569" : "rgba(255,255,255,0.82)";
+  const pillBackground = experience.lightHeader ? "rgba(15,23,42,0.08)" : "rgba(255,255,255,0.18)";
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
@@ -632,7 +637,7 @@ function ExperienceModal({ experience, onClose }: { experience: Experience; onCl
         boxShadow: "0 40px 80px rgba(0,0,0,0.7)",
       }}>
         <div style={{
-          background: experience.color,
+          background: experience.lightHeader ? "#ffffff" : experience.color,
           borderRadius: "24px 24px 0 0", padding: "2rem",
           position: "relative", overflow: "hidden",
         }}>
@@ -645,20 +650,21 @@ function ExperienceModal({ experience, onClose }: { experience: Experience; onCl
             <div className="flex items-center gap-4">
               <ExperienceLogoMark experience={experience} size={64} />
               <div>
-                <h2 style={{ color: "#fff", fontWeight: 800, fontSize: "1.2rem", lineHeight: 1.3 }}>{title}</h2>
-                <p style={{ color: "rgba(255,255,255,0.82)", fontSize: "0.8rem", marginTop: "4px" }}>{org}</p>
+                <h2 style={{ color: headerTextColor, fontWeight: 800, fontSize: "1.2rem", lineHeight: 1.3 }}>{title}</h2>
+                <p style={{ color: headerMutedColor, fontSize: "0.8rem", marginTop: "4px" }}>{org}</p>
               </div>
             </div>
             <button onClick={onClose} style={{
-              background: "rgba(255,255,255,0.18)", border: "1px solid rgba(255,255,255,0.3)",
+              background: experience.lightHeader ? "rgba(15,23,42,0.06)" : "rgba(255,255,255,0.18)",
+              border: `1px solid ${experience.lightHeader ? "rgba(15,23,42,0.16)" : "rgba(255,255,255,0.3)"}`,
               borderRadius: "50%", width: "36px", height: "36px", cursor: "pointer",
-              color: "#fff", fontSize: "1rem", flexShrink: 0,
+              color: headerTextColor, fontSize: "1rem", flexShrink: 0,
               display: "flex", alignItems: "center", justifyContent: "center",
             }}>✕</button>
           </div>
           <div className="flex flex-wrap gap-2 mt-5">
-            <span style={{ background: "rgba(255,255,255,0.18)", color: "#fff", borderRadius: "999px", padding: "3px 12px", fontSize: "0.72rem", fontWeight: 600 }}>{lang === "ar" ? experience.dateAr : experience.date}</span>
-            {experience.contract && <span style={{ background: "rgba(255,255,255,0.18)", color: "#fff", borderRadius: "999px", padding: "3px 12px", fontSize: "0.72rem", fontWeight: 600 }}>{lang === "ar" ? experience.contractAr : experience.contract}</span>}
+            <span style={{ background: pillBackground, color: headerMutedColor, borderRadius: "999px", padding: "3px 12px", fontSize: "0.72rem", fontWeight: 600 }}>{lang === "ar" ? experience.dateAr : experience.date}</span>
+            {experience.contract && <span style={{ background: pillBackground, color: headerMutedColor, borderRadius: "999px", padding: "3px 12px", fontSize: "0.72rem", fontWeight: 600 }}>{lang === "ar" ? experience.contractAr : experience.contract}</span>}
           </div>
         </div>
         <div style={{ padding: "2rem" }}>
@@ -689,7 +695,7 @@ function ExperienceCard({ experience }: { experience: Experience }) {
         boxShadow: `0 4px 32px ${experience.color}12`,
       }}>
         <div style={{
-          background: experience.color, padding: "1.5rem 2rem",
+          background: experience.lightHeader ? "#ffffff" : experience.color, padding: "1.5rem 2rem",
           display: "flex", alignItems: "center", justifyContent: "space-between", gap: "1rem", flexWrap: "wrap",
           position: "relative", overflow: "hidden",
         }}>
@@ -701,15 +707,19 @@ function ExperienceCard({ experience }: { experience: Experience }) {
           <div className="flex items-center gap-4">
             <ExperienceLogoMark experience={experience} size={52} />
             <div>
-              <h3 style={{ color: "#fff", fontWeight: 800, fontSize: "1.05rem", lineHeight: 1.3 }}>
+              <h3 style={{ color: experience.lightHeader ? "#111827" : "#fff", fontWeight: 800, fontSize: "1.05rem", lineHeight: 1.3 }}>
                 {lang === "ar" ? experience.titleAr : experience.title}
               </h3>
-              <p style={{ color: "rgba(255,255,255,0.8)", fontSize: "0.78rem", marginTop: "2px" }}>
+              <p style={{ color: experience.lightHeader ? "#475569" : "rgba(255,255,255,0.8)", fontSize: "0.78rem", marginTop: "2px" }}>
                 {lang === "ar" ? experience.orgAr : experience.org}
               </p>
             </div>
           </div>
-          <span style={{ background: "rgba(255,255,255,0.2)", color: "#fff", borderRadius: "999px", padding: "4px 14px", fontSize: "0.72rem", fontWeight: 700, whiteSpace: "nowrap" }}>
+          <span style={{
+            background: experience.lightHeader ? "rgba(15,23,42,0.08)" : "rgba(255,255,255,0.2)",
+            color: experience.lightHeader ? "#334155" : "#fff",
+            borderRadius: "999px", padding: "4px 14px", fontSize: "0.72rem", fontWeight: 700, whiteSpace: "nowrap",
+          }}>
             {lang === "ar" ? experience.dateAr : experience.date}
           </span>
         </div>

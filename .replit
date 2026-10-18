@@ -1,4 +1,4 @@
-modules = ["nodejs-20", "web", "bash", "python-base-3.13"]
+modules = ["nodejs-20", "web", "bash"]
 
 [deployment]
 router = "application"
@@ -85,5 +85,5 @@ localPort = 21115
 externalPort = 4200
 
 [nix]
-packages = ["freetype", "gumbo", "harfbuzz", "jbig2dec", "libjpeg_turbo", "mupdf", "openjpeg", "run", "swig", "xcbuild"]
+packages = ["run"]
 channel = "stable-25_05"
