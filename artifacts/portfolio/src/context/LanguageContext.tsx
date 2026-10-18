@@ -3,7 +3,7 @@ import { createContext, useContext, useState, useEffect, ReactNode, ReactElement
 export type Lang = "en" | "ar";
 
 const en = {
-  nav: { about: "About", skills: "Skills", projects: "Projects", experience: "Experience", education: "Education", activities: "Activities", certs: "Certs", contact: "Contact" },
+  nav: { about: "About", skills: "Skills", projects: "Projects", experience: "Experience", education: "Education", activities: "Activities", certs: "Certifications", contact: "Contact" },
   badge: "IT Graduate · Available Immediately",
   typewriter: [
     "Networking & Security",
@@ -14,7 +14,7 @@ const en = {
   downloadCV: "Download CV",
   getInTouch: "Get In Touch",
   aboutTitle: "About Me",
-  aboutP1: (bold: (t: string) => ReactElement) => <>I'm an {bold("IT Networking & Security graduate")} of Ajman University (all requirements completed August 2026; degree conferred January 2027), available immediately.</>,
+  aboutP1: (bold: (t: string) => ReactElement) => <>I'm an {bold("IT Networking & Security graduate")} of Ajman University. I completed all degree requirements in August 2026 and have already submitted my Graduate Clearance Request to the university; I expect the final graduation document in the coming days. I'm available immediately.</>,
   aboutP2: "During a 12-week internship at e& in the Network Automation & Orchestration department, I built NetGuard, an AI-based network intrusion detection system, and presented it to the department Director. I'm now working as a field researcher for the Government of Sharjah.",
   aboutP3: "I work across networking, security and AI, and I'm currently preparing for the Cisco CCNA.",
   stats: { projects: "Projects", showcase: "Place — Senior Design Showcase", internship: "Internship at e&", events: "Events Attended" },
@@ -27,8 +27,8 @@ const en = {
   projectsTitle: "Projects",
   experienceTitle: "Experience",
   educationTitle: "Education",
-  activitiesTitle: "Events & Activities",
-  eduAU: { title: "Ajman University", deg: "BSc Information Technology, Networking & Security", desc: "Degree requirements completed August 2026; degree conferred January 2027. Coursework: Networking, Cybersecurity, Ethical Hacking, Cloud Computing, Database Systems." },
+  activitiesTitle: "Activities & Publications",
+  eduAU: { title: "Ajman University", deg: "BSc Information Technology, Networking & Security", desc: "Degree requirements completed August 2026. Graduate Clearance Request submitted to Ajman University; final graduation document expected in the coming days. Coursework: Networking, Cybersecurity, Ethical Hacking, Cloud Computing, Database Systems." },
   certsTitle: "Certifications & Courses",
   contactTitle: "Get In Touch",
   contactSubtitle: "Open to full-time roles in networking, security and AI across the UAE — reach out via the form or the links below. I reply within 24 hours.",
@@ -40,7 +40,7 @@ const en = {
   sendFailed: "Failed to send — please try again or reach out on LinkedIn.",
   otherProjects: "Other projects",
   publishedArticles: "Published Articles (2026)",
-  footer: "©ME(Mohamad Elyoussef)2026",
+  footer: (year: number) => `© ${year} Mohamad Elyoussef`,
 };
 
 const ar = {
@@ -55,7 +55,7 @@ const ar = {
   downloadCV: "تحميل السيرة الذاتية",
   getInTouch: "تواصل معي",
   aboutTitle: "من أنا",
-  aboutP1: (bold: (t: string) => ReactElement) => <>أنا {bold("خريج شبكات وأمن تقنية المعلومات")} من جامعة عجمان (أتممت جميع متطلبات الدرجة في أغسطس 2026، ومُنحت الدرجة في يناير 2027)، ومتاح للعمل فوراً.</>,
+  aboutP1: (bold: (t: string) => ReactElement) => <>أنا {bold("خريج شبكات وأمن تقنية المعلومات")} من جامعة عجمان. أتممت جميع متطلبات الدرجة في أغسطس 2026 وقدّمت بالفعل طلب إخلاء طرف الخريجين إلى الجامعة؛ وأتوقع استلام وثيقة التخرج النهائية خلال الأيام المقبلة. أنا متاح للعمل فوراً.</>,
   aboutP2: "خلال تدريب لمدة 12 أسبوعاً في e& بقسم أتمتة الشبكات والتنسيق، طوّرت NetGuard، وهو نظام لاكتشاف اختراقات الشبكات بالذكاء الاصطناعي، وقدّمته إلى مدير القسم. أعمل حالياً باحثاً ميدانياً لدى حكومة الشارقة.",
   aboutP3: "أعمل في مجالات الشبكات والأمن والذكاء الاصطناعي، وأستعد حالياً للحصول على شهادة Cisco CCNA.",
   stats: { projects: "مشاريع", showcase: "المركز — معرض مشاريع التخرج", internship: "تدريب في e&", events: "فعاليات حضرتها" },
@@ -68,8 +68,8 @@ const ar = {
   projectsTitle: "المشاريع",
   experienceTitle: "الخبرات",
   educationTitle: "التعليم",
-  activitiesTitle: "الفعاليات والأنشطة",
-  eduAU: { title: "جامعة عجمان", deg: "بكالوريوس تقنية المعلومات، تخصص الشبكات والأمن", desc: "اكتملت متطلبات الدرجة في أغسطس 2026، ومُنحت الدرجة في يناير 2027. المقررات: الشبكات، الأمن السيبراني، الاختراق الأخلاقي، الحوسبة السحابية، أنظمة قواعد البيانات." },
+  activitiesTitle: "الأنشطة والمنشورات",
+  eduAU: { title: "جامعة عجمان", deg: "بكالوريوس تقنية المعلومات، تخصص الشبكات والأمن", desc: "اكتملت متطلبات الدرجة في أغسطس 2026. قُدّم طلب إخلاء طرف الخريجين إلى جامعة عجمان، ومن المتوقع استلام وثيقة التخرج النهائية خلال الأيام المقبلة. المقررات: الشبكات، الأمن السيبراني، الاختراق الأخلاقي، الحوسبة السحابية، أنظمة قواعد البيانات." },
   certsTitle: "الشهادات والدورات",
   contactTitle: "تواصل معي",
   contactSubtitle: "متاح لفرص العمل بدوام كامل في الشبكات والأمن والذكاء الاصطناعي في مختلف أنحاء الإمارات — تواصل معي عبر النموذج أو الروابط أدناه. أرد خلال 24 ساعة.",
@@ -81,7 +81,7 @@ const ar = {
   sendFailed: "تعذّر الإرسال — يرجى المحاولة مجدداً أو التواصل معي عبر LinkedIn.",
   otherProjects: "مشاريع أخرى",
   publishedArticles: "مقالات منشورة (2026)",
-  footer: "©ME(محمد اليوسف)2026",
+  footer: (year: number) => `© ${year} محمد اليوسف`,
 };
 
 export type Translations = typeof en;

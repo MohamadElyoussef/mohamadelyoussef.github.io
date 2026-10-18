@@ -5,8 +5,9 @@ import SectionReveal from "../components/SectionReveal";
 import { useLang } from "@/context/LanguageContext";
 
 /* ── project screenshots ───────────────────────────── */
-import carCareImg from "@assets/image_1782291131170.png";
+import carCareImg from "@assets/carcare-project.webp";
 import cybersecLabsImg from "@assets/image_1776184060375.png";
+import ragPipelineImg from "@assets/rag-pipeline.svg";
 import technovaImg from "@assets/image_1776185726315.png";
 import uniclassImg from "@assets/uniclassImg.png";
 import netguardOverviewImg from "@assets/netguard-overview.png";
@@ -98,8 +99,8 @@ interface Project {
 const projects: Project[] = [
   {
     title: "NetGuard: AI Network Intrusion Detection", titleAr: "NetGuard: كشف اختراقات الشبكات بالذكاء الاصطناعي",
-    description: "AI system that detects network attacks in real time and writes incident reports.",
-    descriptionAr: "نظام ذكاء اصطناعي يكتشف الهجمات على الشبكات في الوقت الفعلي ويُعدّ تقارير الحوادث.",
+    description: "AI-based network intrusion detection with live traffic analysis and clearly labelled simulated-attack demos.",
+    descriptionAr: "نظام لكشف التسلل إلى الشبكات بالذكاء الاصطناعي، مع تحليل لحركة المرور الحية وعروض واضحة لهجمات محاكاة.",
     tags: ["Python", "Machine Learning", "Wireshark", "Local LLM"], tagColor: "blue", icon: "🛡️",
     skills: [],
     date: "Summer 2026 · e& internship", dateAr: "صيف 2026 · تدريب e&",
@@ -200,7 +201,7 @@ const projects: Project[] = [
     date: "2026",
     dateAr: "2026",
     gradient: "linear-gradient(135deg, rgba(167,139,250,0.12) 0%, rgba(10,15,30,0.95) 100%)",
-    iconBg: "rgba(167,139,250,0.15)", screenshot: cybersecLabsImg,
+    iconBg: "rgba(167,139,250,0.15)", screenshot: ragPipelineImg,
     bullets: [
       "Runs fully locally with no external AI service.",
       "Combines keyword search with meaning-based search to find exact names and codes.",
@@ -269,10 +270,10 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
       }}>
         {/* Image */}
         <div style={{ position: "relative" }}>
-          <img src={project.screenshot} alt={title}
+          <img src={project.screenshot} alt={title} loading="lazy" decoding="async"
             style={{ width: "100%", height: 260, objectFit: "cover", borderRadius: "24px 24px 0 0" }} />
           <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, transparent 50%, rgba(10,15,30,0.95) 100%)", borderRadius: "24px 24px 0 0" }} />
-          <button onClick={onClose}
+          <button onClick={onClose} aria-label={lang === "ar" ? "إغلاق" : "Close"}
             style={{
               position: "absolute", top: 16, right: 16,
               width: 36, height: 36, borderRadius: "50%",
@@ -431,7 +432,7 @@ function ProjectCarousel({ onReadMore }: { onReadMore: (p: Project) => void }) {
         {/* main card */}
         <div className={`flex-1 max-w-xl project-card transition-all duration-300 ${animating ? (direction === "right" ? "opacity-0 translate-x-8" : "opacity-0 -translate-x-8") : "opacity-100 translate-x-0"}`}>
           <div className="relative overflow-hidden" style={{ height: 220 }}>
-            <img src={p.screenshot} alt={ptitle(p)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            <img src={p.screenshot} alt={ptitle(p)} loading="lazy" decoding="async" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
             <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, transparent 55%, rgba(8,12,24,0.85) 100%)" }} />
             <div className="absolute top-3 right-3 flex gap-2 flex-wrap justify-end">
               {p.tags.map((t) => (<span key={t} className={`tag tag-${p.tagColor}`}>{t}</span>))}
@@ -464,11 +465,11 @@ function ProjectCarousel({ onReadMore }: { onReadMore: (p: Project) => void }) {
         {/* next ghost */}
         <div className="hidden lg:block w-52 flex-shrink-0 opacity-30 scale-95 origin-left transition-all duration-300 rounded-2xl overflow-hidden cursor-pointer"
           onClick={() => go("right")} style={{ background: next.gradient, border: "1px solid rgba(255,255,255,0.06)", minHeight: 320 }}>
-          <div style={{ height: 160, overflow: "hidden" }}><img src={next.screenshot} alt={ptitle(next)} style={{ width: "100%", height: "100%", objectFit: "cover" }} /></div>
+          <div style={{ height: 160, overflow: "hidden" }}><img src={next.screenshot} alt={ptitle(next)} loading="lazy" decoding="async" style={{ width: "100%", height: "100%", objectFit: "cover" }} /></div>
           <div className="p-4"><p className="text-white font-semibold text-sm line-clamp-2">{ptitle(next)}</p></div>
         </div>
 
-        <button onClick={() => go("right")} aria-label="Next"
+        <button onClick={() => go("right")} aria-label={lang === "ar" ? "المشروع التالي" : "Next project"}
           className="hidden lg:flex absolute -right-16 top-1/2 -translate-y-1/2 z-10 w-12 h-12 items-center justify-center rounded-full transition-all duration-200"
           style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.12)", color: "rgba(255,255,255,0.7)", cursor: "pointer" }}
           onMouseEnter={(e) => { const el = e.currentTarget as HTMLElement; el.style.background = "rgba(96,165,250,0.15)"; el.style.borderColor = "rgba(96,165,250,0.5)"; el.style.color = "#60a5fa"; }}
@@ -478,10 +479,10 @@ function ProjectCarousel({ onReadMore }: { onReadMore: (p: Project) => void }) {
       </div>
 
       <div className="flex gap-3 justify-center mt-6 lg:hidden">
-        <button className="carousel-btn" onClick={() => go("left")}>
+        <button className="carousel-btn" onClick={() => go("left")} aria-label={lang === "ar" ? "المشروع السابق" : "Previous project"}>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><polyline points="15 18 9 12 15 6" /></svg>
         </button>
-        <button className="carousel-btn" onClick={() => go("right")}>
+        <button className="carousel-btn" onClick={() => go("right")} aria-label={lang === "ar" ? "المشروع التالي" : "Next project"}>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><polyline points="9 18 15 12 9 6" /></svg>
         </button>
       </div>
@@ -654,7 +655,7 @@ function ExperienceModal({ experience, onClose }: { experience: Experience; onCl
                 <p style={{ color: headerMutedColor, fontSize: "0.8rem", marginTop: "4px" }}>{org}</p>
               </div>
             </div>
-            <button onClick={onClose} style={{
+            <button onClick={onClose} aria-label={lang === "ar" ? "إغلاق" : "Close"} style={{
               background: experience.lightHeader ? "rgba(15,23,42,0.06)" : "rgba(255,255,255,0.18)",
               border: `1px solid ${experience.lightHeader ? "rgba(15,23,42,0.16)" : "rgba(255,255,255,0.3)"}`,
               borderRadius: "50%", width: "36px", height: "36px", cursor: "pointer",
@@ -860,10 +861,10 @@ function ActivitiesCarousel() {
           {String(current + 1).padStart(2, "0")} / {String(activities.length).padStart(2, "0")}
         </span>
         <div className="flex gap-3">
-          <button className="carousel-btn" onClick={() => go("left")}>
+          <button className="carousel-btn" onClick={() => go("left")} aria-label={lang === "ar" ? "النشاط السابق" : "Previous activity"}>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><polyline points="15 18 9 12 15 6" /></svg>
           </button>
-          <button className="carousel-btn" onClick={() => go("right")}>
+          <button className="carousel-btn" onClick={() => go("right")} aria-label={lang === "ar" ? "النشاط التالي" : "Next activity"}>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><polyline points="9 18 15 12 9 6" /></svg>
           </button>
         </div>
@@ -918,6 +919,8 @@ function ActivitiesCarousel() {
       <div className="flex gap-2 mt-5 justify-center">
         {activities.map((_, i) => (
           <button key={i} onClick={() => { setDir(i > current ? "right" : "left"); setCurrent(i); }}
+            aria-label={lang === "ar" ? `عرض النشاط ${i + 1}` : `Show activity ${i + 1}`}
+            aria-current={i === current ? "true" : undefined}
             className="transition-all duration-300"
             style={{ width: i === current ? "24px" : "8px", height: "8px", borderRadius: "4px",
               background: i === current ? "#60a5fa" : "rgba(255,255,255,0.18)", border: "none", cursor: "pointer" }} />
@@ -1006,7 +1009,7 @@ export default function Home() {
           </div>
 
           <p className="text-sm max-w-lg leading-relaxed mb-10"
-            style={{ color: "hsl(215 20% 50%)", opacity: 0, animation: "reveal-up 0.8s 0.55s ease forwards" }}>
+            style={{ color: "hsl(215 20% 62%)", opacity: 0, animation: "reveal-up 0.8s 0.55s ease forwards" }}>
             {t.heroPara}
           </p>
 
@@ -1065,7 +1068,7 @@ export default function Home() {
                   <div key={stat.label} className="glass glass-hover rounded-2xl p-6 text-center">
                     <div className="text-3xl mb-2">{stat.icon}</div>
                     <div className="text-4xl font-bold mb-1" style={{ color: stat.color }}>{stat.value}</div>
-                    <div className="text-sm" style={{ color: "hsl(215 20% 50%)" }}>{stat.label}</div>
+                    <div className="text-sm" style={{ color: "hsl(215 20% 62%)" }}>{stat.label}</div>
                   </div>
                 ))}
               </div>
@@ -1079,22 +1082,22 @@ export default function Home() {
         <div className="max-w-5xl mx-auto">
           <SectionReveal>
             <h2 className="section-title mb-3">{t.skillsTitle}</h2>
-            <p className="mb-14 text-sm" style={{ color: "hsl(215 20% 48%)" }}>{t.skillsHint}</p>
+            <p className="mb-14 text-sm" style={{ color: "hsl(215 20% 62%)" }}>{t.skillsHint}</p>
           </SectionReveal>
           <SectionReveal delay={80}>
-            <p className="text-xs font-semibold tracking-widest uppercase mb-5" style={{ color: "hsl(215 20% 40%)" }}>{t.skillsCat1}</p>
+            <p className="text-xs font-semibold tracking-widest uppercase mb-5" style={{ color: "hsl(215 20% 62%)" }}>{t.skillsCat1}</p>
             <div className="flex flex-wrap gap-4 mb-14">{networking.map((s) => <SkillIcon key={s.name} {...s} />)}</div>
           </SectionReveal>
           <SectionReveal delay={160}>
-            <p className="text-xs font-semibold tracking-widest uppercase mb-5" style={{ color: "hsl(215 20% 40%)" }}>{t.skillsCat2}</p>
+            <p className="text-xs font-semibold tracking-widest uppercase mb-5" style={{ color: "hsl(215 20% 62%)" }}>{t.skillsCat2}</p>
             <div className="flex flex-wrap gap-4 mb-14">{securityTools.map((s) => <SkillIcon key={s.name} {...s} />)}</div>
           </SectionReveal>
           <SectionReveal delay={240}>
-            <p className="text-xs font-semibold tracking-widest uppercase mb-5" style={{ color: "hsl(215 20% 40%)" }}>{t.skillsCat3}</p>
+            <p className="text-xs font-semibold tracking-widest uppercase mb-5" style={{ color: "hsl(215 20% 62%)" }}>{t.skillsCat3}</p>
             <div className="flex flex-wrap gap-4 mb-14">{programmingAI.map((s) => <SkillIcon key={s.name} {...s} />)}</div>
           </SectionReveal>
           <SectionReveal delay={320}>
-            <p className="text-xs font-semibold tracking-widest uppercase mb-5" style={{ color: "hsl(215 20% 40%)" }}>{t.skillsCat4}</p>
+            <p className="text-xs font-semibold tracking-widest uppercase mb-5" style={{ color: "hsl(215 20% 62%)" }}>{t.skillsCat4}</p>
             <div className="flex flex-wrap gap-4">{platforms.map((s) => <SkillIcon key={s.name} {...s} />)}</div>
           </SectionReveal>
         </div>
@@ -1167,7 +1170,7 @@ export default function Home() {
         <div className="max-w-4xl mx-auto">
           <SectionReveal>
             <h2 className="section-title mb-4">{t.contactTitle}</h2>
-            <p className="text-sm mb-14" style={{ color: "hsl(215 20% 50%)" }}>{t.contactSubtitle}</p>
+            <p className="text-sm mb-14" style={{ color: "hsl(215 20% 62%)" }}>{t.contactSubtitle}</p>
           </SectionReveal>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
@@ -1175,7 +1178,7 @@ export default function Home() {
             <SectionReveal delay={80}>
               <div className="flex gap-5 items-center">
                 {/* LinkedIn */}
-                <a href="https://www.linkedin.com/in/mohamadelyoussef/" target="_blank" rel="noopener noreferrer"
+                <a href="https://www.linkedin.com/in/mohamadelyoussef/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
                   title="LinkedIn"
                   style={{
                     width: "clamp(64px, 8vw, 88px)", height: "clamp(64px, 8vw, 88px)",
@@ -1192,7 +1195,7 @@ export default function Home() {
                 </a>
 
                 {/* GitHub */}
-                <a href="https://github.com/MohamadElyoussef" target="_blank" rel="noopener noreferrer"
+                <a href="https://github.com/MohamadElyoussef" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
                   title="GitHub"
                   style={{
                     width: "clamp(64px, 8vw, 88px)", height: "clamp(64px, 8vw, 88px)",
@@ -1223,20 +1226,20 @@ export default function Home() {
             <SectionReveal delay={160}>
               <form onSubmit={handleContactSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium mb-2" style={{ color: "hsl(215 20% 58%)" }}>{t.formName}</label>
-                  <input type="text" className="contact-input" placeholder={t.formPlaceholderName} required
+                  <label htmlFor="contact-name" className="block text-sm font-medium mb-2" style={{ color: "hsl(215 20% 62%)" }}>{t.formName}</label>
+                  <input id="contact-name" name="name" type="text" className="contact-input" placeholder={t.formPlaceholderName} required
                     value={formData.name} onChange={(e) => setFormData((f) => ({ ...f, name: e.target.value }))} />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium mb-2" style={{ color: "hsl(215 20% 58%)" }}>{t.formEmail}</label>
-                  <input type="email" className="contact-input" placeholder={t.formPlaceholderEmail} required
+                  <label htmlFor="contact-email" className="block text-sm font-medium mb-2" style={{ color: "hsl(215 20% 62%)" }}>{t.formEmail}</label>
+                  <input id="contact-email" name="email" type="email" className="contact-input" placeholder={t.formPlaceholderEmail} required
                     value={formData.email}
                     onChange={(e) => { setFormData((f) => ({ ...f, email: e.target.value })); setSendError(null); }}
                     style={{ borderColor: sendError === "email" ? "rgba(248,113,113,0.6)" : undefined }} />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium mb-2" style={{ color: "hsl(215 20% 58%)" }}>{t.formMessage}</label>
-                  <textarea className="contact-input resize-none" rows={5} placeholder={t.formPlaceholderMessage} required
+                  <label htmlFor="contact-message" className="block text-sm font-medium mb-2" style={{ color: "hsl(215 20% 62%)" }}>{t.formMessage}</label>
+                  <textarea id="contact-message" name="message" className="contact-input resize-none" rows={5} placeholder={t.formPlaceholderMessage} required
                     value={formData.message} onChange={(e) => setFormData((f) => ({ ...f, message: e.target.value }))} />
                 </div>
                 {sendError === "email" && (
@@ -1266,7 +1269,7 @@ export default function Home() {
       {/* ── FOOTER ───────────────────────────── */}
       <footer className="py-10 px-6 border-t" style={{ borderColor: "rgba(255,255,255,0.06)" }}>
         <div className="max-w-5xl mx-auto flex items-center justify-center">
-          <p className="text-sm font-mono" style={{ color: "hsl(215 20% 38%)" }}>{t.footer}</p>
+          <p className="text-sm font-mono" style={{ color: "hsl(215 20% 60%)" }}>{t.footer(new Date().getFullYear())}</p>
         </div>
       </footer>
     </>
