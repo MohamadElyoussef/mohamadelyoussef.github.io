@@ -49,3 +49,7 @@ Thumbs.db
 .local/
 attached_assets/
 .canvas/
+
+# Local frontend configuration
+.env.local
+.env.*.local

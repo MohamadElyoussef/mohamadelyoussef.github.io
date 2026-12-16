@@ -1,87 +1,40 @@
-# m7mdelyoussef.github.io
+# Mohamad Elyoussef · Portfolio
 
-Personal portfolio site for **Mohamad Elyoussef** (cybersecurity student, Ajman University), built as a pnpm/TypeScript monorepo and deployed to GitHub Pages.
+[Visit the portfolio](https://mohamadelyoussef.github.io/) · [Site source](artifacts/portfolio/src/) · [Deployment workflow](.github/workflows/deploy.yml)
 
-## Live site
+A personal site for projects in networking, security and software engineering. The React frontend includes an interactive skills grid, project cards, a certification carousel and a contact form.
 
-Deployed automatically from `main` via GitHub Actions → GitHub Pages.
+[![Portfolio preview with the animated star field and project navigation](screenshots/portfolio-replit-preview.jpg)](https://mohamadelyoussef.github.io/)
 
-## Stack
+## Selected work
 
-- **Monorepo**: pnpm workspaces, Node.js 24
-- **Language**: TypeScript 5.9
-- **Frontend**: React + Vite
-- **API**: Express 5
-- **Database**: PostgreSQL + Drizzle ORM
-- **Validation**: Zod (`zod/v4`), `drizzle-zod`
-- **API codegen**: Orval (generates client hooks + Zod schemas from an OpenAPI spec)
-- **Build**: esbuild (CJS bundle) for the API server, Vite for frontends
+| Project | What to explore |
+| --- | --- |
+| [NetGuard](https://github.com/MohamadElyoussef/NetGuard) | From network flows to explainable alerts and incident reports |
+| [Uniclass Scheduler](https://github.com/MohamadElyoussef/capstone_project) | Constraint-based timetabling for a university department |
+| [Local RAG chatbot](https://github.com/MohamadElyoussef/RAG-Chatbot) | Compare semantic and hybrid retrieval on the same document |
+| [CarCare](https://github.com/MohamadElyoussef/CarCare) | A bilingual vehicle inspection tracker built with Kotlin/JS |
 
-## Structure
+## Run the site
 
-```
-artifacts/
-  portfolio/        React + Vite portfolio site (the deployed GitHub Pages app)
-  api-server/       Express API backend
-  mockup-sandbox/   Vite sandbox for UI mockups/prototyping
-lib/
-  db/               Drizzle ORM schema + DB access
-  api-spec/         OpenAPI spec + Orval codegen config
-  api-zod/          Generated Zod schemas
-  api-client-react/ Generated React Query hooks for the API
-scripts/            Workspace tooling (e.g. post-merge hook)
-```
-
-### Portfolio (`artifacts/portfolio`)
-
-The main site. Features:
-
-- Galaxy particle canvas background with cursor-repel physics
-- Cursor glow effect
-- Typewriter hero text cycling through roles
-- Skills grid with hover/click tooltips
-- Project cards with scan-line animation
-- Certifications carousel
-- Scroll-reveal animations
-- Contact form with success animation
-- Fully responsive, with mobile menu
-
-**Skills shown:** Python, JavaScript, Kotlin, Java, C#, HTML5, CSS3, SQL, Nmap, Metasploit, Burp Suite, Wireshark, Linux, AWS, Android, Unity, Cisco, Packet Tracer
-
-**Projects shown:** Car Maintenance App (Kotlin), Cybersecurity Labs, Gaming Website, TechNova Network Design, Network Simulation, Unity Game, Web Dev Projects
-
-## Getting started
+Use Node.js 22.12+ and pnpm 10. Run these commands from the repository root in a POSIX shell.
 
 ```bash
-pnpm install
+pnpm install --frozen-lockfile
+export PORT=3000 BASE_PATH=/
+pnpm --filter @workspace/portfolio run dev
 ```
 
-> This repo requires **pnpm** — npm/yarn installs are blocked by a preinstall check.
+In PowerShell, set `$env:PORT="3000"` and `$env:BASE_PATH="/"` in place of the export command. Open [localhost:3000](http://localhost:3000). The [Vite configuration](artifacts/portfolio/vite.config.ts) reads both variables at startup.
 
-### Common commands
+## Build and publish
 
-| Command | Description |
-|---|---|
-| `pnpm run typecheck` | Typecheck all packages |
-| `pnpm run build` | Typecheck + build all packages |
-| `pnpm --filter @workspace/portfolio run dev` | Run the portfolio site locally |
-| `pnpm --filter @workspace/api-server run dev` | Run the API server locally |
-| `pnpm --filter @workspace/api-spec run codegen` | Regenerate API hooks/Zod schemas from the OpenAPI spec |
-| `pnpm --filter @workspace/db run push` | Push DB schema changes (dev only) |
+With the same environment variables set, run `pnpm --filter @workspace/portfolio run build`. GitHub Pages publishes the static files in `artifacts/portfolio/dist/public`. Other workspaces, including the Express API and database library, are separate from the Pages deployment.
 
-## Deployment
+The contact form uses `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID` and `VITE_EMAILJS_PUBLIC_KEY`. Values prefixed with `VITE_` are visible in the client bundle. Keep private credentials out of those variables.
 
-Pushing to `main` triggers `.github/workflows/deploy.yml`, which builds `@workspace/portfolio` and deploys `artifacts/portfolio/dist/public` to GitHub Pages. Requires the following repo secrets for the contact form (EmailJS):
-
-- `VITE_EMAILJS_SERVICE_ID`
-- `VITE_EMAILJS_TEMPLATE_ID`
-- `VITE_EMAILJS_PUBLIC_KEY`
-
-## Security notes
-
-`pnpm-workspace.yaml` enforces a 1-day minimum release age on new npm package versions as a supply-chain attack defense. Don't disable this; use `minimumReleaseAgeExclude` only for trusted scopes (e.g. `@replit/*`) when an urgent fix is needed.
+Review files in [public](artifacts/portfolio/public/) before publishing. Vite copies them into the deployed site.
 
 ## License
 
 MIT
-
