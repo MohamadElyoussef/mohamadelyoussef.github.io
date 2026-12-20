@@ -80,9 +80,9 @@ export default function CertCarousel() {
             <bdi dir="ltr">Microsoft Certified: Azure Fundamentals</bdi>
           </h3>
         </div>
-        <a href="https://learn.microsoft.com/en-us/users/mohamadahmadelyoussef/credentials/certification/azure-fundamentals?tab=credentials-tab"
+        <a href="https://learn.microsoft.com/en-us/users/mohamadahmadelyoussef/credentials/e456fb6733646b4b"
           target="_blank" rel="noopener noreferrer">
-          {lang === "ar" ? "عرض الشهادة على Microsoft Learn" : "View on Microsoft Learn"}
+          {lang === "ar" ? "التحقق عبر Microsoft Learn" : "Verify on Microsoft Learn"}
           <ExternalLink size={16} aria-hidden="true" />
         </a>
       </article>
