@@ -1,16 +1,14 @@
-import { Dumbbell, MailCheck, MoonStar, X, type LucideIcon } from "lucide-react";
+import { X } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
-import SkillIcon, { networking, programmingAI, securityTools, platforms } from "../components/SkillIcon";
+import SkillIcon, { networking, programmingAI, securityTools, platforms, webTools, devTools } from "../components/SkillIcon";
 import CertCarousel from "../components/CertCarousel";
 import SectionReveal from "../components/SectionReveal";
 import { useLang } from "@/context/LanguageContext";
 
 /* ── project screenshots ───────────────────────────── */
-import carCareImg from "@assets/carcare-project.webp";
 import cybersecLabsImg from "@assets/image_1776184060375.png";
 import ragPipelineImg from "@assets/rag-pipeline.svg";
 import technovaImg from "@assets/image_1776185726315.png";
-import uniclassImg from "@assets/uniclassImg.png";
 import netguardOverviewImg from "@assets/netguard-overview.png";
 import dscdLogo from "@assets/dscd-logo.svg";
 import mediumLogo from "@assets/medium-logo.png";
@@ -54,8 +52,7 @@ interface Project {
   icon: string;
   skills: string[];
   gradient: string; iconBg: string;
-  screenshot?: string;
-  coverIcon?: LucideIcon;
+  screenshot: string;
   bullets: string[];
   bulletsAr: string[];
   date?: string;
@@ -72,7 +69,7 @@ const projects: Project[] = [
     description: "AI-based network intrusion detection with live traffic analysis and clearly labelled simulated-attack demos.",
     descriptionAr: "نظام لكشف التسلل إلى الشبكات بالذكاء الاصطناعي، مع تحليل لحركة المرور الحية وعروض واضحة لهجمات محاكاة.",
     tags: ["Python", "Machine Learning", "Wireshark", "Local LLM"], tagColor: "blue", icon: "🛡️",
-    skills: [],
+    skills: ["Scapy", "XGBoost"],
     date: "Summer 2026 · e& internship", dateAr: "صيف 2026 · تدريب e&",
     gradient: "linear-gradient(135deg, rgba(96,165,250,0.15) 0%, rgba(10,15,30,0.95) 100%)",
     iconBg: "rgba(96,165,250,0.18)", screenshot: netguardOverviewImg,
@@ -91,6 +88,18 @@ const projects: Project[] = [
       "لوحة ويب تعرض التنبيهات الحية. قدّمتُ النظام إلى مدير قسم e& وقائد الفريق.",
     ],
     link: { url: "https://github.com/MohamadElyoussef/NetGuard", label: "View on GitHub", labelAr: "عرض على GitHub" },
+  },
+  {
+    title: "PLOT", titleAr: "PLOT",
+    description: "A browser game where you create a persona and live through a social feed. Posts and private messages shape your relationships and reputation.",
+    descriptionAr: "لعبة محاكاة حياة في المتصفح. أنشئ شخصيتك واتخذ قرارات تؤثر في علاقاتك وسمعتك من خلال المنشورات والرسائل.",
+    tags: ["TypeScript", "React"], tagColor: "purple", icon: "P",
+    gradient: "linear-gradient(140deg,#1d1c28,#09090c)", iconBg: "#ccc",
+    screenshot: "/covers/plot.jpg", skills: ["Zustand", "Vite", "Hono"],
+    bullets: ["Choose a world and build a profile for your character.", "Publish posts and see how other characters react over time.", "Track changes in followers, relationships and skills as the story unfolds."],
+    bulletsAr: ["اختر عالماً وأنشئ ملفاً لشخصيتك.", "انشر وتابع ردود الشخصيات الأخرى بمرور الوقت.", "تابع التغيرات في عدد المتابعين والعلاقات والمهارات مع تقدم القصة."],
+    repository: "https://github.com/playplot/plot",
+    link: { url: "https://playplot.github.io/plot/", label: "Play PLOT", labelAr: "العب PLOT" },
   },
   {
     title: "Multi-Target Penetration Test", titleAr: "اختبار اختراق متعدد الأهداف",
@@ -143,11 +152,11 @@ const projects: Project[] = [
     description: "Web system that automatically builds conflict-free university timetables.",
     descriptionAr: "نظام ويب يُنشئ جداول جامعية خالية من التعارضات تلقائياً.",
     tags: ["Python", "FastAPI", "React", "PostgreSQL"], tagColor: "blue", icon: "🗓️",
-    skills: [],
+    skills: ["SQLite"],
     date: "Spring 2026", dateAr: "ربيع 2026",
     award: "1st Place", awardAr: "المركز الأول",
     gradient: "linear-gradient(135deg, rgba(99,102,241,0.15) 0%, rgba(10,15,30,0.95) 100%)",
-    iconBg: "rgba(99,102,241,0.18)", screenshot: uniclassImg,
+    iconBg: "rgba(99,102,241,0.18)", screenshot: "/covers/uniclass.jpg",
     repository: "https://github.com/MohamadElyoussef/capstone_project",
     bullets: [
       "1st place at the 6th CEIT Senior Design Showcase, Ajman University.",
@@ -168,7 +177,7 @@ const projects: Project[] = [
     description: "Chatbot that answers questions from documents using a local AI model.",
     descriptionAr: "روبوت محادثة يجيب عن الأسئلة من المستندات باستخدام نموذج ذكاء اصطناعي محلي.",
     tags: ["Python", "LangChain", "ChromaDB", "Ollama"], tagColor: "purple", icon: "🤖",
-    skills: [],
+    skills: ["Embeddings", "BM25"],
     date: "2026",
     dateAr: "2026",
     gradient: "linear-gradient(135deg, rgba(167,139,250,0.12) 0%, rgba(10,15,30,0.95) 100%)",
@@ -193,7 +202,7 @@ const projects: Project[] = [
     tags: ["Mobile Web", "UAE"], tagColor: "green", icon: "🚗",
     skills: ["Kotlin/JS", "React 18", "Webpack", "GitHub"],
     gradient: "linear-gradient(135deg, rgba(74,222,128,0.12) 0%, rgba(10,15,30,0.95) 100%)",
-    iconBg: "rgba(74,222,128,0.15)", screenshot: carCareImg,
+    iconBg: "rgba(74,222,128,0.15)", screenshot: "/covers/carcare.jpg",
     bullets: [
       "Built a mobile-first web app for UAE drivers to save vehicle details, book inspection appointments, and manage maintenance schedules.",
       "Implemented custom inspection checklists organized by car zone (hood, brakes, lights, wheels) with a live car diagram that highlights zones green or red based on pass/fail results.",
@@ -212,7 +221,7 @@ const projects: Project[] = [
     title: "Email Spam Classifier", titleAr: "تصنيف البريد المزعج",
     description: "A command-line tool that scores an email as spam or legitimate based on the words in the message.",
     descriptionAr: "أداة تعمل من سطر الأوامر لتصنيف الرسائل الإلكترونية إلى مزعجة أو عادية بناءً على كلماتها.",
-    tags: ["Python", "NLP"], tagColor: "blue", icon: "✉", coverIcon: MailCheck,
+    tags: ["Python", "NLP"], tagColor: "blue", icon: "✉", screenshot: "/covers/email.jpg",
     gradient: "linear-gradient(140deg, #154678, #071427)", iconBg: "#97d5ff",
     skills: ["NLTK", "TF-IDF", "Naive Bayes"],
     bullets: ["Clean and lemmatize each message with NLTK.", "Convert the text into TF-IDF features and train a multinomial Naive Bayes classifier.", "Display both class scores for each new message."],
@@ -220,12 +229,13 @@ const projects: Project[] = [
     repository: "https://github.com/MohamadElyoussef/NLP-classifier",
   },
   {
+    link: { url: "https://gym-mohamad14.vercel.app/", label: "Open Monolith", labelAr: "فتح مونوليث" },
     title: "Monolith 2.0", titleAr: "مونوليث ٢",
     description: "A personal training log for comparing weights and reps across sessions and tracking meals alongside workouts.",
     descriptionAr: "سجل شخصي لمقارنة الأوزان والتكرارات بين الحصص ومتابعة الوجبات إلى جانب التمارين.",
-    tags: ["React", "JavaScript"], tagColor: "purple", icon: "🏋", coverIcon: Dumbbell,
+    tags: ["React", "JavaScript"], tagColor: "purple", icon: "🏋", screenshot: "/covers/monolith.jpg",
     gradient: "linear-gradient(140deg, #363a44, #090b12)", iconBg: "#eff3ff",
-    skills: [],
+    skills: ["Claude API", "Vite"],
     bullets: ["Review the last recorded sets while training.", "Track meals and review nutrition estimates.", "Export a portable backup of the training log."],
     bulletsAr: ["مراجعة آخر المجموعات المسجلة أثناء التمرين.", "تسجيل الوجبات ومراجعة القيم الغذائية التقديرية.", "تصدير نسخة احتياطية من سجل التمارين."],
   },
@@ -233,9 +243,9 @@ const projects: Project[] = [
     title: "Noor", titleAr: "نور",
     description: "An Arabic and English prayer companion with prayer times, a qibla finder and Qur’an audio.",
     descriptionAr: "تطبيق بالعربية والإنجليزية لمتابعة مواقيت الصلاة وتحديد القبلة والاستماع إلى القرآن.",
-    tags: ["Next.js", "RTL"], tagColor: "green", icon: "☾", coverIcon: MoonStar,
+    tags: ["Next.js", "RTL"], tagColor: "green", icon: "☾", screenshot: "/covers/noor.jpg",
     gradient: "linear-gradient(140deg, #11514d, #06141e)", iconBg: "#99f6df",
-    skills: [],
+    skills: ["Leaflet", "TypeScript"],
     bullets: ["Check prayer times and find the direction of the qibla.", "Read or listen to the Qur’an and browse daily remembrances.", "Switch between Arabic and English layouts."],
     bulletsAr: ["متابعة مواقيت الصلاة وتحديد اتجاه القبلة.", "قراءة القرآن أو الاستماع إليه وتصفح الأذكار اليومية.", "التبديل بين الواجهتين العربية والإنجليزية."],
     link: { url: "https://noor-ashy.vercel.app/", label: "View app", labelAr: "عرض التطبيق" },
@@ -246,14 +256,8 @@ const projects: Project[] = [
    PROJECT DETAIL MODAL
 ───────────────────────────────────────────── */
 function ProjectCover({ project }: { project: Project }) {
-  if (project.screenshot) {
-    return <img src={project.screenshot} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />;
-  }
-  const Icon = project.coverIcon;
-  return <div aria-hidden="true" className="grid h-full place-items-center"
-    style={{ background: project.gradient, color: project.iconBg }}>
-    {Icon && <Icon size={72} strokeWidth={1.35} />}
-  </div>;
+  return <img src={project.screenshot} alt="" loading="lazy" decoding="async"
+    className="w-full h-full object-contain bg-[#070b13]" />;
 }
 
 function DetailDialog({ title, onClose, children }: {
@@ -294,14 +298,11 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
         {/* Image */}
         <div style={{ position: "relative", height: 260 }}>
           <ProjectCover project={project} />
-          <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, transparent 50%, rgba(10,15,30,0.95) 100%)", borderRadius: "24px 24px 0 0" }} />
-          <div style={{ position: "absolute", top: 16, insetInlineStart: 16, insetInlineEnd: 70, display: "flex", gap: 8, flexWrap: "wrap" }}>
+        </div>
+        <div className="p-6">
+          <div className="flex flex-wrap gap-2 mb-4">
             {project.tags.map((t) => (<span key={t} className={`tag tag-${project.tagColor}`}>{t}</span>))}
           </div>
-        </div>
-
-        {/* Content */}
-        <div style={{ padding: "2rem" }}>
           <h2 style={{ color: "white", fontWeight: 700, fontSize: "1.35rem", marginBottom: project.date ? "0.35rem" : "1.5rem", lineHeight: 1.3 }}>{title}</h2>
           {project.date && (
             <p style={{ color: "hsl(215 20% 55%)", fontSize: "0.82rem", marginBottom: "1.25rem" }}>
@@ -413,6 +414,9 @@ function ProjectCarousel({ onReadMore }: { onReadMore: (p: Project) => void }) {
 
   const swipe = useSwipe(() => go("right"), () => go("left"));
   const p = projects[current];
+  const action = p.link ?? (p.repository && {
+    url: p.repository, label: "View on GitHub", labelAr: "عرض على GitHub",
+  });
   const prev = projects[(current - 1 + projects.length) % projects.length];
   const next = projects[(current + 1) % projects.length];
   const ptitle = (proj: Project) => lang === "ar" ? proj.titleAr : proj.title;
@@ -453,14 +457,13 @@ function ProjectCarousel({ onReadMore }: { onReadMore: (p: Project) => void }) {
 
         {/* main card */}
         <div className={`flex-1 max-w-xl project-card transition-all duration-300 ${animating ? (direction === "right" ? "opacity-0 translate-x-8" : "opacity-0 -translate-x-8") : "opacity-100 translate-x-0"}`}>
-          <div className="relative overflow-hidden" style={{ height: 220 }}>
+          <div className="relative overflow-hidden" style={{ height: 255 }}>
             <ProjectCover project={p} />
-            <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, transparent 55%, rgba(8,12,24,0.85) 100%)" }} />
-            <div className="absolute top-3 right-3 flex gap-2 flex-wrap justify-end">
+          </div>
+          <div className="p-5 sm:p-7">
+            <div className="flex flex-wrap gap-2 mb-4">
               {p.tags.map((t) => (<span key={t} className={`tag tag-${p.tagColor}`}>{t}</span>))}
             </div>
-          </div>
-          <div className="p-7">
             <h3 className="text-white font-bold text-xl mb-3">{ptitle(p)}</h3>
             {(p.date || p.award) && (
               <div className="flex flex-wrap items-center gap-2 mb-3">
@@ -475,12 +478,18 @@ function ProjectCarousel({ onReadMore }: { onReadMore: (p: Project) => void }) {
                   style={{ background: "rgba(255,255,255,0.07)", color: "hsl(215 20% 70%)", border: "1px solid rgba(255,255,255,0.08)" }}>{s}</span>
               ))}
             </div>
+            <div className="flex flex-wrap items-center gap-3">
+            {action && <a href={action.url} target="_blank" rel="noopener noreferrer"
+              className="inline-flex items-center min-h-11 gap-2 text-sm font-semibold text-sky-300 hover:underline">
+              {lang === "ar" ? action.labelAr : action.label} ↗
+            </a>}
             <button onClick={() => onReadMore(p)}
               className="btn-ghost text-sm py-2 px-4"
               style={{ borderRadius: 10, display: "inline-flex", alignItems: "center", gap: 6 }}>
               <span>{readMoreLabel}</span>
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><polyline points="9 18 15 12 9 6" /></svg>
             </button>
+            </div>
           </div>
         </div>
 
@@ -754,6 +763,15 @@ interface Activity {
 }
 
 const activities: Activity[] = [
+  {
+    title: "GISEC Global 2026", titleAr: "جيسيك جلوبال 2026",
+    org: "Dubai Exhibition Centre, Expo City Dubai", orgAr: "مركز دبي للمعارض، مدينة إكسبو دبي",
+    date: "Sep 2026",
+    desc: "Attended GISEC Global in Dubai to explore how cybersecurity teams detect threats and protect networks.",
+    descAr: "حضرت معرض جيسيك جلوبال في دبي للتعرف على كيفية اكتشاف فرق الأمن السيبراني للتهديدات وحماية الشبكات.",
+    color: "#46d7c1", icon: "", logo: "/covers/gisec.png",
+    logoBg: "linear-gradient(135deg, #060b10, #052623)",
+  },
   {
     title: "GITEX Global 2025", titleAr: "جيتكس جلوبال 2025",
     org: "World's Largest Tech & Startup Show", orgAr: "أكبر معرض تقني وشركات ناشئة في العالم",
@@ -1093,6 +1111,8 @@ export default function Home() {
               { title: t.skillsCat4, items: platforms },
               { title: t.skillsCat2, items: securityTools },
               { title: t.skillsCat3, items: programmingAI },
+              { title: lang === "ar" ? "تطوير الويب" : "Web Development", items: webTools },
+              { title: lang === "ar" ? "الاختبار والنشر" : "Testing & Deployment", items: devTools },
             ].map(({ title, items }) => (
               <div key={title} className="skill-group">
                 <h3>{title}</h3>

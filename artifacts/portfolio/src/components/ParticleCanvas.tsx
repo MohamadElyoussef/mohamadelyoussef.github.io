@@ -30,7 +30,7 @@ export default function ParticleCanvas() {
     const REPEL_RADIUS = 130;
     const REPEL_STRENGTH = 4.5;
     const GLOW_RADIUS = 100;
-    const MAX_SPEED = 0.7;
+    const MAX_SPEED = 6;
     const FRICTION = 0.94;
     const CONNECTION_DIST = 128;
 
@@ -48,7 +48,7 @@ export default function ParticleCanvas() {
     const initParticles = () => {
       particlesRef.current = Array.from({ length: COUNT }, () => {
         const angle = Math.random() * Math.PI * 2;
-        const drift = 0.18 + Math.random() * 0.22;
+        const drift = 0.24 + Math.random() * 0.26;
         return {
           x: Math.random() * canvas.width,
           y: Math.random() * canvas.height,
@@ -64,14 +64,37 @@ export default function ParticleCanvas() {
     };
 
 
-    const onMouseMove = (e: MouseEvent) => {
-      mouseRef.current = { x: e.clientX, y: e.clientY };
+    let pulse: { x: number; y: number; start: number } | null = null;
+    const move = (e: PointerEvent) => {
+      if (e.isPrimary) mouseRef.current = { x: e.clientX, y: e.clientY };
     };
-    const onMouseLeave = () => {
-      mouseRef.current = { x: -9999, y: -9999 };
+    const clear = () => { mouseRef.current = { x: -9999, y: -9999 }; };
+    const release = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") clear();
     };
-    window.addEventListener("mousemove", onMouseMove);
-    window.addEventListener("mouseleave", onMouseLeave);
+    const press = (e: PointerEvent) => {
+      if (!e.isPrimary || e.button !== 0) return;
+      if (e.target instanceof Element && e.target.closest("a,button,input,textarea,select,dialog")) return;
+      move(e);
+      pulse = { x: e.clientX, y: e.clientY, start: performance.now() };
+      for (const p of particlesRef.current) {
+        const dx = p.x - e.clientX, dy = p.y - e.clientY;
+        const distance = Math.hypot(dx, dy);
+        if (distance >= 190) continue;
+        const force = 6 * (1 - distance / 190);
+        p.vx += dx / (distance || 1) * force;
+        p.vy += dy / (distance || 1) * force;
+        p.glowIntensity = 1;
+      }
+      // Reduced motion keeps the response to a single frame without a ripple.
+      if (motion.matches) restart();
+    };
+    window.addEventListener("pointerdown", press, { passive: true });
+    window.addEventListener("pointermove", move, { passive: true });
+    window.addEventListener("pointerup", release);
+    window.addEventListener("pointercancel", clear);
+    document.addEventListener("pointerleave", clear);
+    window.addEventListener("blur", clear);
     window.addEventListener("resize", resize);
 
     let lastTime = 0;
@@ -79,6 +102,17 @@ export default function ParticleCanvas() {
       const step = lastTime ? Math.min(3, (now - lastTime) * 0.06) : 1;
       lastTime = now;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (pulse && !motion.matches) {
+        const age = Math.max(0, now - pulse.start) / 520;
+        if (age >= 1) pulse = null;
+        else {
+          ctx.beginPath();
+          ctx.arc(pulse.x, pulse.y, 8 + 110 * age, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(147,197,253,${0.6 * (1 - age)})`;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        }
+      }
       const mouse = mouseRef.current;
       const particles = particlesRef.current;
 
@@ -169,8 +203,12 @@ export default function ParticleCanvas() {
     return () => {
       motion.removeEventListener("change", restart);
       cancelAnimationFrame(animRef.current);
-      window.removeEventListener("mousemove", onMouseMove);
-      window.removeEventListener("mouseleave", onMouseLeave);
+      window.removeEventListener("pointerdown", press);
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", release);
+      window.removeEventListener("pointercancel", clear);
+      document.removeEventListener("pointerleave", clear);
+      window.removeEventListener("blur", clear);
       window.removeEventListener("resize", resize);
     };
   }, []);
