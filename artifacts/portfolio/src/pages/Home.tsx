@@ -1036,7 +1036,7 @@ export default function Home() {
 
           <div className="flex flex-wrap gap-4" style={{ opacity: 0, animation: "reveal-up 0.8s 0.7s ease forwards" }}>
             <a
-              href={`${import.meta.env.BASE_URL}Mohamad_Elyoussef_CV.pdf`}
+              href={`${import.meta.env.BASE_URL}Mohamad_Elyoussef_CV.pdf?v=b1574159`}
               download="Mohamad_Elyoussef_CV.pdf"
               className="btn-primary cv-download-btn"
               style={{ position: "relative", overflow: "hidden", whiteSpace: "nowrap" }}>
