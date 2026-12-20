@@ -956,7 +956,6 @@ export default function Home() {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse)").matches) return;
     const onMouseMove = (e: MouseEvent) => {
       if (glow.current) glow.current.style.transform =
         `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`;
