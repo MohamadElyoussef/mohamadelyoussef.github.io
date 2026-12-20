@@ -24,7 +24,8 @@ export default function ParticleCanvas() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const COUNT = 160;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const COUNT = Math.min(160, Math.max(40, Math.round(window.innerWidth / 8)));
     const REPEL_RADIUS = 130;
     const REPEL_STRENGTH = 4.5;
     const GLOW_RADIUS = 100;
@@ -139,7 +140,7 @@ export default function ParticleCanvas() {
         }
       }
 
-      animRef.current = requestAnimationFrame(draw);
+      if (!reduced) animRef.current = requestAnimationFrame(draw);
     };
 
     animRef.current = requestAnimationFrame(draw);

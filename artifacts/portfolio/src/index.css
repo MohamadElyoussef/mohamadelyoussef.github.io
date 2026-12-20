@@ -206,12 +206,14 @@
 .stagger-7 { transition-delay: 0.7s; }
 
 .cursor-glow {
+  top: 0;
+  left: 0;
   width: 400px;
   height: 400px;
   background: radial-gradient(circle, hsl(217 91% 60% / 0.08) 0%, transparent 70%);
   position: fixed;
   pointer-events: none;
-  transform: translate(-50%, -50%);
+  transform: translate(-200%, -200%);
   z-index: 0;
   transition: opacity 0.3s;
 }
@@ -238,91 +240,51 @@
 .nav-link:hover::after, .nav-link.active::after { width: 100%; }
 .nav-link.active { color: white; }
 
-.skill-icon-btn {
-  position: relative;
-  width: 72px;
-  height: 72px;
-  padding: 0;
-  appearance: none;
+
+.azure-link {
+  display: block;
+  margin-top: 1rem;
+  color: #88caff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: #35628e;
+}
+.azure-link:hover { text-decoration-color: currentColor; }
+.skills-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.75rem 3.5rem;
+}
+.skill-group h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #f0f5ff;
+  padding-bottom: .85rem;
+  border-bottom: 1px solid #253047;
+}
+.skill-group ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1rem;
+  padding-top: .65rem;
+}
+.skill-item {
   display: flex;
   align-items: center;
-  justify-content: center;
-  border-radius: 20px;
-  color: var(--skill-color, #60a5fa);
-  background:
-    radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--skill-color, #60a5fa) 15%, transparent), transparent 67%),
-    linear-gradient(145deg, rgba(255,255,255,0.075), rgba(255,255,255,0.018));
-  border: 1px solid color-mix(in srgb, var(--skill-color, #60a5fa) 32%, rgba(255,255,255,0.08));
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 12px 28px rgba(0,0,0,0.18);
-  cursor: pointer;
-  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
-  overflow: visible;
+  min-height: 3.25rem;
+  gap: .8rem;
+  font-size: .925rem;
+  color: #d1dbea;
+  line-height: 1.35;
 }
-.skill-icon-glyph {
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  border-radius: 15px;
-  background: linear-gradient(145deg, rgba(8,13,27,0.96), rgba(16,23,40,0.86));
-  border: 1px solid color-mix(in srgb, var(--skill-color, #60a5fa) 38%, transparent);
-  filter: drop-shadow(0 0 9px color-mix(in srgb, var(--skill-color, #60a5fa) 24%, transparent));
-  transition: transform 0.28s ease, border-color 0.28s ease;
+.skill-item svg { flex: none; }
+@media (max-width: 920px) {
+  .skills-layout { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
 }
-.skill-icon-status {
-  position: absolute;
-  bottom: 9px;
-  left: 50%;
-  width: 13px;
-  height: 2px;
-  border-radius: 999px;
-  background: var(--skill-color, #60a5fa);
-  opacity: 0.8;
-  transform: translateX(-50%);
-  box-shadow: 0 0 10px color-mix(in srgb, var(--skill-color, #60a5fa) 55%, transparent);
-}
-.skill-icon-btn:hover {
-  transform: translateY(-5px) scale(1.05);
-  border-color: color-mix(in srgb, var(--skill-color, #60a5fa) 74%, white);
-  box-shadow: 0 12px 32px color-mix(in srgb, var(--skill-color, #60a5fa) 19%, transparent), inset 0 1px 0 rgba(255,255,255,0.12);
-}
-.skill-icon-btn:hover .skill-icon-glyph { transform: scale(1.08) rotate(-3deg); }
-.skill-icon-btn:active { transform: scale(0.98); }
-.skill-icon-btn:focus-visible {
-  outline: 2px solid var(--skill-color, #60a5fa);
-  outline-offset: 4px;
-}
-
-.skill-tooltip {
-  position: absolute;
-  bottom: calc(100% + 10px);
-  left: 50%;
-  transform: translateX(-50%) scale(0) translateY(10px);
-  background: rgba(10, 15, 30, 0.95);
-  border: 1px solid color-mix(in srgb, var(--skill-color, #60a5fa) 55%, transparent);
-  color: white;
-  padding: 6px 14px;
-  border-radius: 8px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  white-space: nowrap;
-  pointer-events: none;
-  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 15px color-mix(in srgb, var(--skill-color, #60a5fa) 20%, transparent);
-  z-index: 50;
-  letter-spacing: 0.05em;
-}
-.skill-tooltip::after {
-  content: '';
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  border: 5px solid transparent;
-  border-top-color: color-mix(in srgb, var(--skill-color, #60a5fa) 55%, transparent);
-}
-.skill-icon-btn.tooltip-visible .skill-tooltip {
-  transform: translateX(-50%) scale(1) translateY(0);
+@media (max-width: 520px) {
+  .skill-item { font-size: .825rem; gap: .55rem; }
+  .skill-item svg { width: 22px; }
 }
 
 .medium-logo-mark {
@@ -630,4 +592,43 @@ main { position: relative; z-index: 1; }
   background: rgba(5, 7, 15, 0.85);
   backdrop-filter: blur(20px);
   border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.azure-credential {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+  width: min(100%, 56rem);
+  background: linear-gradient(115deg, #102742, #0a111f 75%);
+  border: 1px solid #22466a;
+  border-radius: 1rem;
+  padding: 2rem;
+  margin-bottom: 1.25rem;
+}
+.azure-credential a {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  color: #9ad9ff;
+  font-size: .9rem;
+  font-weight: 600;
+}
+.azure-credential a:hover { text-decoration: underline; }
+@media (max-width: 780px) {
+  .azure-credential { grid-template-columns: auto 1fr; padding: 1.25rem; gap: 1rem; }
+  .azure-credential a { grid-column: 1 / -1; justify-self: start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+  }
+  .section-hidden { opacity: 1; transform: none; }
 }

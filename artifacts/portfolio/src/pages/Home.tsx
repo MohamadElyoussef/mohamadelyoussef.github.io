@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import SkillIcon from "../components/SkillIcon";
+import SkillIcon, { networking, programmingAI, securityTools, platforms } from "../components/SkillIcon";
 import CertCarousel from "../components/CertCarousel";
 import SectionReveal from "../components/SectionReveal";
 import { useLang } from "@/context/LanguageContext";
@@ -35,45 +35,12 @@ function useSwipe(onLeft: () => void, onRight: () => void) {
 }
 
 /* ─────────────────────────────────────────────
-   SKILLS
+   CONTACT CONFIGURATION
 ───────────────────────────────────────────── */
-const programmingAI = [
-  { name: "Python", icon: "code", color: "#fbbf24" },
-  { name: "Java", icon: "coffee", color: "#fb923c" },
-  { name: "SQL", icon: "database", color: "#38bdf8" },
-  { name: "Local LLMs (Ollama)", icon: "brain", color: "#d8b4fe" },
-  { name: "RAG", icon: "file-search", color: "#60a5fa" },
-  { name: "LangChain", icon: "link", color: "#34d399" },
-  { name: "Machine Learning", icon: "chart", color: "#fb7185" },
-];
-const securityTools = [
-  { name: "Kali Linux", icon: "terminal", color: "#4ade80" },
-  { name: "Nmap", icon: "radar", color: "#22d3ee" },
-  { name: "Metasploit", icon: "shield-alert", color: "#fb7185" },
-  { name: "Burp Suite", icon: "bug", color: "#fb923c" },
-  { name: "Nessus", icon: "scan-eye", color: "#a78bfa" },
-  { name: "MITRE ATT&CK", icon: "crosshair", color: "#f87171" },
-];
-const networking = [
-  { name: "TCP/IP & OSI", icon: "network", color: "#38bdf8" },
-  { name: "Subnetting & VLSM", icon: "branch", color: "#a78bfa" },
-  { name: "VLANs", icon: "layers", color: "#818cf8" },
-  { name: "Routing & Switching", icon: "route", color: "#34d399" },
-  { name: "HSRP", icon: "shield-check", color: "#facc15" },
-  { name: "QoS", icon: "gauge", color: "#fb923c" },
-  { name: "Cisco IOS CLI", icon: "square-terminal", color: "#22c55e" },
-  { name: "Cisco Packet Tracer", icon: "workflow", color: "#06b6d4" },
-  { name: "Wireshark", icon: "waves", color: "#60a5fa" },
-];
-const platforms = [
-  { name: "Linux", icon: "command", color: "#facc15" },
-  { name: "Windows", icon: "panels", color: "#38bdf8" },
-  { name: "AWS", icon: "cloud-cog", color: "#fb923c" },
-  { name: "GitHub", icon: "github", color: "#f4f4f5" },
-  { name: "VirtualBox", icon: "box", color: "#60a5fa" },
-  { name: "FastAPI", icon: "zap", color: "#34d399" },
-  { name: "PostgreSQL", icon: "server-cog", color: "#60a5fa" },
-];
+const emailService = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+const emailTemplate = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+const emailKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+const hasEmail = Boolean(emailService && emailTemplate && emailKey);
 
 /* ─────────────────────────────────────────────
    PROJECTS
@@ -93,6 +60,7 @@ interface Project {
   dateAr?: string;
   award?: string;
   awardAr?: string;
+  repository?: string;
   link?: { url: string; label: string; labelAr: string };
 }
 
@@ -178,6 +146,7 @@ const projects: Project[] = [
     award: "1st Place", awardAr: "المركز الأول",
     gradient: "linear-gradient(135deg, rgba(99,102,241,0.15) 0%, rgba(10,15,30,0.95) 100%)",
     iconBg: "rgba(99,102,241,0.18)", screenshot: uniclassImg,
+    repository: "https://github.com/MohamadElyoussef/capstone_project",
     bullets: [
       "1st place at the 6th CEIT Senior Design Showcase, Ajman University.",
       "Automatically generates conflict-free timetables in seconds.",
@@ -315,6 +284,11 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
           </ul>
 
           {/* Link button */}
+          {project.repository && (
+            <a className="btn-ghost me-3 mb-3" href={project.repository} target="_blank" rel="noopener noreferrer">
+              {lang === "ar" ? "عرض على GitHub" : "View on GitHub"}
+            </a>
+          )}
           {project.link && (
             <a href={project.link.url} target="_blank" rel="noopener noreferrer"
               className="btn-primary"
@@ -342,6 +316,10 @@ function TypewriterText({ texts }: { texts: string[] }) {
   const [display, setDisplay] = useState("");
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setDisplay(texts[0]);
+      return;
+    }
     const current = texts[textIndex % texts.length];
     let timeout: ReturnType<typeof setTimeout>;
     if (!deleting) {
@@ -648,7 +626,7 @@ function ExperienceModal({ experience, onClose }: { experience: Experience; onCl
             pointerEvents: "none",
           }} />
           <div className="flex items-start justify-between gap-4">
-            <div className="flex items-center gap-4">
+            <div className="flex min-w-0 flex-col items-start sm:flex-row sm:items-center gap-4 [overflow-wrap:anywhere]">
               <ExperienceLogoMark experience={experience} size={64} />
               <div>
                 <h2 style={{ color: headerTextColor, fontWeight: 800, fontSize: "1.2rem", lineHeight: 1.3 }}>{title}</h2>
@@ -705,7 +683,7 @@ function ExperienceCard({ experience }: { experience: Experience }) {
             backgroundImage: "radial-gradient(circle at 90% 10%, #fff 0%, transparent 55%)",
             pointerEvents: "none",
           }} />
-          <div className="flex items-center gap-4">
+          <div className="flex min-w-0 flex-col items-start sm:flex-row sm:items-center gap-4 [overflow-wrap:anywhere]">
             <ExperienceLogoMark experience={experience} size={52} />
             <div>
               <h3 style={{ color: experience.lightHeader ? "#111827" : "#fff", fontWeight: 800, fontSize: "1.05rem", lineHeight: 1.3 }}>
@@ -935,7 +913,7 @@ function ActivitiesCarousel() {
 ───────────────────────────────────────────── */
 export default function Home() {
   const { t, lang } = useLang();
-  const [cursorPos, setCursorPos] = useState({ x: -9999, y: -9999 });
+  const glow = useRef<HTMLDivElement>(null);
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState<"email" | "failed" | null>(null);
@@ -943,7 +921,11 @@ export default function Home() {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
 
   useEffect(() => {
-    const onMouseMove = (e: MouseEvent) => setCursorPos({ x: e.clientX, y: e.clientY });
+    if (window.matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse)").matches) return;
+    const onMouseMove = (e: MouseEvent) => {
+      if (glow.current) glow.current.style.transform =
+        `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`;
+    };
     window.addEventListener("mousemove", onMouseMove, { passive: true });
     return () => window.removeEventListener("mousemove", onMouseMove);
   }, []);
@@ -953,6 +935,8 @@ export default function Home() {
 
   const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (sending) return;
+    setSent(false);
     setSendError(null);
 
     if (!isValidEmail(formData.email)) {
@@ -962,16 +946,19 @@ export default function Home() {
 
     setSending(true);
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          message: formData.message,
-        }),
-      });
-      if (!res.ok) throw new Error("Server error");
+      if (hasEmail) {
+        const { default: emailjs } = await import("@emailjs/browser");
+        await emailjs.send(emailService, emailTemplate, {
+          ...formData, from_name: formData.name, from_email: formData.email, reply_to: formData.email,
+        }, { publicKey: emailKey });
+      } else {
+        const res = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(formData),
+        });
+        if (!res.ok) throw new Error("Server error");
+      }
       setSent(true);
       setFormData({ name: "", email: "", message: "" });
       setTimeout(() => setSent(false), 5000);
@@ -984,7 +971,7 @@ export default function Home() {
 
   return (
     <>
-      <div className="cursor-glow" style={{ left: cursorPos.x, top: cursorPos.y }} />
+      <div className="cursor-glow" ref={glow} aria-hidden="true" />
       {selectedProject && <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />}
 
       {/* ── HERO ─────────────────────────────── */}
@@ -1011,6 +998,9 @@ export default function Home() {
           <p className="text-sm max-w-lg leading-relaxed mb-10"
             style={{ color: "hsl(215 20% 62%)", opacity: 0, animation: "reveal-up 0.8s 0.55s ease forwards" }}>
             {t.heroPara}
+            <a href="#certifications" className="azure-link">
+              <bdi dir="ltr">Microsoft Certified: Azure Fundamentals (AZ-900)</bdi>
+            </a>
           </p>
 
           <div className="flex flex-wrap gap-4" style={{ opacity: 0, animation: "reveal-up 0.8s 0.7s ease forwards" }}>
@@ -1081,25 +1071,23 @@ export default function Home() {
       <section id="skills" className="py-24 px-6">
         <div className="max-w-5xl mx-auto">
           <SectionReveal>
-            <h2 className="section-title mb-3">{t.skillsTitle}</h2>
-            <p className="mb-14 text-sm" style={{ color: "hsl(215 20% 62%)" }}>{t.skillsHint}</p>
+            <h2 className="section-title mb-12">{t.skillsTitle}</h2>
           </SectionReveal>
-          <SectionReveal delay={80}>
-            <p className="text-xs font-semibold tracking-widest uppercase mb-5" style={{ color: "hsl(215 20% 62%)" }}>{t.skillsCat1}</p>
-            <div className="flex flex-wrap gap-4 mb-14">{networking.map((s) => <SkillIcon key={s.name} {...s} />)}</div>
-          </SectionReveal>
-          <SectionReveal delay={160}>
-            <p className="text-xs font-semibold tracking-widest uppercase mb-5" style={{ color: "hsl(215 20% 62%)" }}>{t.skillsCat2}</p>
-            <div className="flex flex-wrap gap-4 mb-14">{securityTools.map((s) => <SkillIcon key={s.name} {...s} />)}</div>
-          </SectionReveal>
-          <SectionReveal delay={240}>
-            <p className="text-xs font-semibold tracking-widest uppercase mb-5" style={{ color: "hsl(215 20% 62%)" }}>{t.skillsCat3}</p>
-            <div className="flex flex-wrap gap-4 mb-14">{programmingAI.map((s) => <SkillIcon key={s.name} {...s} />)}</div>
-          </SectionReveal>
-          <SectionReveal delay={320}>
-            <p className="text-xs font-semibold tracking-widest uppercase mb-5" style={{ color: "hsl(215 20% 62%)" }}>{t.skillsCat4}</p>
-            <div className="flex flex-wrap gap-4">{platforms.map((s) => <SkillIcon key={s.name} {...s} />)}</div>
-          </SectionReveal>
+          <div className="skills-layout">
+            {[
+              { title: t.skillsCat1, items: networking },
+              { title: t.skillsCat4, items: platforms },
+              { title: t.skillsCat2, items: securityTools },
+              { title: t.skillsCat3, items: programmingAI },
+            ].map(({ title, items }) => (
+              <div key={title} className="skill-group">
+                <h3>{title}</h3>
+                <ul>
+                  {items.map(skill => <SkillIcon key={skill[0]} skill={skill} />)}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -1224,6 +1212,12 @@ export default function Home() {
 
             {/* Contact form */}
             <SectionReveal delay={160}>
+              {!hasEmail && import.meta.env.PROD ? (
+                <a className="btn-primary" href="https://www.linkedin.com/in/mohamadelyoussef/"
+                  target="_blank" rel="noopener noreferrer">
+                  {lang === "ar" ? "تواصل معي عبر LinkedIn" : "Connect on LinkedIn"}
+                </a>
+              ) : (
               <form onSubmit={handleContactSubmit} className="space-y-4">
                 <div>
                   <label htmlFor="contact-name" className="block text-sm font-medium mb-2" style={{ color: "hsl(215 20% 62%)" }}>{t.formName}</label>
@@ -1243,12 +1237,12 @@ export default function Home() {
                     value={formData.message} onChange={(e) => setFormData((f) => ({ ...f, message: e.target.value }))} />
                 </div>
                 {sendError === "email" && (
-                  <p className="text-xs" style={{ color: "#f87171" }}>
+                  <p role="alert" className="text-xs" style={{ color: "#f87171" }}>
                     ⚠ {t.invalidEmail}
                   </p>
                 )}
                 {sendError === "failed" && (
-                  <p className="text-xs" style={{ color: "#f87171" }}>
+                  <p role="alert" className="text-xs" style={{ color: "#f87171" }}>
                     {t.sendFailed}
                   </p>
                 )}
@@ -1261,6 +1255,7 @@ export default function Home() {
                     : <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" /></svg>}
                 </button>
               </form>
+              )}
             </SectionReveal>
           </div>
         </div>

@@ -44,7 +44,7 @@ export default function Navbar() {
           <span className="text-muted-foreground text-sm font-mono">&lt;/&gt;</span>
         </a>
 
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden xl:flex items-center gap-8">
           {links.map((l) => (
             <a key={l.href} href={l.href}
               className={`nav-link ${active === l.href.slice(1) ? "active" : ""}`}>
@@ -56,7 +56,7 @@ export default function Navbar() {
         {/* Language toggle */}
         <button
           onClick={toggle}
-          className="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200"
+          className="hidden xl:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200"
           style={{
             background: "rgba(255,255,255,0.06)",
             border: "1px solid rgba(255,255,255,0.12)",
@@ -72,7 +72,7 @@ export default function Navbar() {
         </button>
 
         {/* Mobile hamburger */}
-        <button className="md:hidden text-white p-2" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">
+        <button className="xl:hidden text-white p-2" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-label={lang === "ar" ? "القائمة" : "Toggle menu"}>
           <div className={`w-5 h-0.5 bg-white mb-1 transition-all ${menuOpen ? "rotate-45 translate-y-1.5" : ""}`} />
           <div className={`w-5 h-0.5 bg-white mb-1 transition-all ${menuOpen ? "opacity-0" : ""}`} />
           <div className={`w-5 h-0.5 bg-white transition-all ${menuOpen ? "-rotate-45 -translate-y-1.5" : ""}`} />
@@ -80,7 +80,7 @@ export default function Navbar() {
       </div>
 
       {menuOpen && (
-        <div className="md:hidden mt-4 px-6 pb-6 flex flex-col gap-4" style={{ background: "rgba(5,7,15,0.95)" }}>
+        <div className="xl:hidden max-h-[70dvh] overflow-y-auto mt-4 px-6 pb-6 flex flex-col gap-4" style={{ background: "rgba(5,7,15,0.95)" }}>
           {links.map((l) => (
             <a key={l.href} href={l.href} className="nav-link text-base py-2" onClick={() => setMenuOpen(false)}>
               {l.label}
