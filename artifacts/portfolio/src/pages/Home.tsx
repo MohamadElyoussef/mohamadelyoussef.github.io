@@ -1,3 +1,4 @@
+import { Dumbbell, MailCheck, MoonStar, X, type LucideIcon } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import SkillIcon, { networking, programmingAI, securityTools, platforms } from "../components/SkillIcon";
 import CertCarousel from "../components/CertCarousel";
@@ -53,7 +54,8 @@ interface Project {
   icon: string;
   skills: string[];
   gradient: string; iconBg: string;
-  screenshot: string;
+  screenshot?: string;
+  coverIcon?: LucideIcon;
   bullets: string[];
   bulletsAr: string[];
   date?: string;
@@ -184,6 +186,7 @@ const projects: Project[] = [
     link: { url: "https://github.com/MohamadElyoussef/RAG-Chatbot", label: "View on GitHub", labelAr: "عرض على GitHub" },
   },
   {
+    repository: "https://github.com/MohamadElyoussef/CarCare",
     title: "CarCare", titleAr: "كير كار",
     description: "Mobile-first web app for UAE drivers to manage vehicles and stay on top of car maintenance. Book inspections, build custom checklists by car zone, and run them live with a real-time diagram.",
     descriptionAr: "تطبيق ويب للهواتف مخصص لسائقي الإمارات لإدارة سياراتهم ومتابعة صيانتها. احجز فحوصات، وأنشئ قوائم تفتيش مخصصة حسب منطقة السيارة، وشغّلها مباشرة مع مخطط تفاعلي.",
@@ -205,52 +208,94 @@ const projects: Project[] = [
     ],
     link: { url: "https://mohamadelyoussef.github.io/CarCare/", label: "View App", labelAr: "عرض التطبيق" },
   },
+  {
+    title: "Email Spam Classifier", titleAr: "تصنيف البريد المزعج",
+    description: "A command-line tool that scores an email as spam or legitimate based on the words in the message.",
+    descriptionAr: "أداة تعمل من سطر الأوامر لتصنيف الرسائل الإلكترونية إلى مزعجة أو عادية بناءً على كلماتها.",
+    tags: ["Python", "NLP"], tagColor: "blue", icon: "✉", coverIcon: MailCheck,
+    gradient: "linear-gradient(140deg, #154678, #071427)", iconBg: "#97d5ff",
+    skills: ["NLTK", "TF-IDF", "Naive Bayes"],
+    bullets: ["Clean and lemmatize each message with NLTK.", "Convert the text into TF-IDF features and train a multinomial Naive Bayes classifier.", "Display both class scores for each new message."],
+    bulletsAr: ["تنظيف الرسائل ورد الكلمات إلى صيغتها الأساسية باستخدام NLTK.", "تحويل النصوص إلى سمات TF-IDF وتدريب مصنف Naive Bayes متعدد الحدود.", "عرض درجتي التصنيف لكل رسالة جديدة."],
+    repository: "https://github.com/MohamadElyoussef/NLP-classifier",
+  },
+  {
+    title: "Monolith 2.0", titleAr: "مونوليث ٢",
+    description: "A personal training log for comparing weights and reps across sessions and tracking meals alongside workouts.",
+    descriptionAr: "سجل شخصي لمقارنة الأوزان والتكرارات بين الحصص ومتابعة الوجبات إلى جانب التمارين.",
+    tags: ["React", "JavaScript"], tagColor: "purple", icon: "🏋", coverIcon: Dumbbell,
+    gradient: "linear-gradient(140deg, #363a44, #090b12)", iconBg: "#eff3ff",
+    skills: [],
+    bullets: ["Review the last recorded sets while training.", "Track meals and review nutrition estimates.", "Export a portable backup of the training log."],
+    bulletsAr: ["مراجعة آخر المجموعات المسجلة أثناء التمرين.", "تسجيل الوجبات ومراجعة القيم الغذائية التقديرية.", "تصدير نسخة احتياطية من سجل التمارين."],
+  },
+  {
+    title: "Noor", titleAr: "نور",
+    description: "An Arabic and English prayer companion with prayer times, a qibla finder and Qur’an audio.",
+    descriptionAr: "تطبيق بالعربية والإنجليزية لمتابعة مواقيت الصلاة وتحديد القبلة والاستماع إلى القرآن.",
+    tags: ["Next.js", "RTL"], tagColor: "green", icon: "☾", coverIcon: MoonStar,
+    gradient: "linear-gradient(140deg, #11514d, #06141e)", iconBg: "#99f6df",
+    skills: [],
+    bullets: ["Check prayer times and find the direction of the qibla.", "Read or listen to the Qur’an and browse daily remembrances.", "Switch between Arabic and English layouts."],
+    bulletsAr: ["متابعة مواقيت الصلاة وتحديد اتجاه القبلة.", "قراءة القرآن أو الاستماع إليه وتصفح الأذكار اليومية.", "التبديل بين الواجهتين العربية والإنجليزية."],
+    link: { url: "https://noor-ashy.vercel.app/", label: "View app", labelAr: "عرض التطبيق" },
+  },
 ];
 
 /* ─────────────────────────────────────────────
    PROJECT DETAIL MODAL
 ───────────────────────────────────────────── */
+function ProjectCover({ project }: { project: Project }) {
+  if (project.screenshot) {
+    return <img src={project.screenshot} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />;
+  }
+  const Icon = project.coverIcon;
+  return <div aria-hidden="true" className="grid h-full place-items-center"
+    style={{ background: project.gradient, color: project.iconBg }}>
+    {Icon && <Icon size={72} strokeWidth={1.35} />}
+  </div>;
+}
+
+function DetailDialog({ title, onClose, children }: {
+  title: string; onClose: () => void; children: React.ReactNode;
+}) {
+  const { lang } = useLang();
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const dialog = ref.current!;
+    const previous = document.body.style.overflow;
+    dialog.showModal();
+    document.body.style.overflow = "hidden";
+    return () => {
+      dialog.close();
+      document.body.style.overflow = previous;
+    };
+  }, []);
+
+  return (
+    <dialog ref={ref} className="detail-dialog" aria-label={title}
+      onCancel={onClose} onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
+      <button type="button" className="detail-close" onClick={onClose}
+        aria-label={lang === "ar" ? "إغلاق" : "Close"}>
+        <X size={24} aria-hidden="true" />
+      </button>
+      <div className="detail-scroll">{children}</div>
+    </dialog>
+  );
+}
+
 function ProjectModal({ project, onClose }: { project: Project; onClose: () => void }) {
   const { lang } = useLang();
   const bullets = lang === "ar" ? project.bulletsAr : project.bullets;
   const title = lang === "ar" ? project.titleAr : project.title;
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
-    document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
-  }, [onClose]);
-
   return (
-    <div
-      style={{
-        position: "fixed", inset: 0, zIndex: 1000,
-        background: "rgba(0,0,0,0.85)", backdropFilter: "blur(8px)",
-        display: "flex", alignItems: "center", justifyContent: "center",
-        padding: "1.5rem", animation: "reveal-up 0.3s ease forwards",
-      }}
-      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div style={{
-        background: "rgba(10,15,30,0.98)", border: "1px solid rgba(255,255,255,0.1)",
-        borderRadius: "24px", maxWidth: "680px", width: "100%",
-        maxHeight: "88vh", overflowY: "auto",
-        boxShadow: "0 40px 80px rgba(0,0,0,0.7)",
-      }}>
+    <DetailDialog title={title} onClose={onClose}>
         {/* Image */}
-        <div style={{ position: "relative" }}>
-          <img src={project.screenshot} alt={title} loading="lazy" decoding="async"
-            style={{ width: "100%", height: 260, objectFit: "cover", borderRadius: "24px 24px 0 0" }} />
+        <div style={{ position: "relative", height: 260 }}>
+          <ProjectCover project={project} />
           <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, transparent 50%, rgba(10,15,30,0.95) 100%)", borderRadius: "24px 24px 0 0" }} />
-          <button onClick={onClose} aria-label={lang === "ar" ? "إغلاق" : "Close"}
-            style={{
-              position: "absolute", top: 16, right: 16,
-              width: 36, height: 36, borderRadius: "50%",
-              background: "rgba(0,0,0,0.6)", border: "1px solid rgba(255,255,255,0.2)",
-              color: "white", cursor: "pointer", fontSize: "18px",
-              display: "flex", alignItems: "center", justifyContent: "center",
-            }}>×</button>
-          <div style={{ position: "absolute", top: 16, left: 16, display: "flex", gap: 8, flexWrap: "wrap" }}>
+          <div style={{ position: "absolute", top: 16, insetInlineStart: 16, insetInlineEnd: 70, display: "flex", gap: 8, flexWrap: "wrap" }}>
             {project.tags.map((t) => (<span key={t} className={`tag tag-${project.tagColor}`}>{t}</span>))}
           </div>
         </div>
@@ -301,8 +346,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
             </a>
           )}
         </div>
-      </div>
-    </div>
+    </DetailDialog>
   );
 }
 
@@ -383,7 +427,7 @@ function ProjectCarousel({ onReadMore }: { onReadMore: (p: Project) => void }) {
         </span>
         <div className="flex gap-2">
           {projects.map((_, i) => (
-            <button key={i} onClick={() => { setDirection(i > current ? "right" : "left"); setCurrent(i); }}
+            <button key={i} aria-label={ptitle(projects[i])} aria-current={i === current} onClick={() => { setDirection(i > current ? "right" : "left"); setCurrent(i); }}
               className="transition-all duration-300"
               style={{ width: i === current ? "24px" : "8px", height: "8px", borderRadius: "4px",
                 background: i === current ? "#60a5fa" : "rgba(255,255,255,0.18)", border: "none", cursor: "pointer" }} />
@@ -403,14 +447,14 @@ function ProjectCarousel({ onReadMore }: { onReadMore: (p: Project) => void }) {
         {/* prev ghost */}
         <div className="hidden lg:block w-52 flex-shrink-0 opacity-30 scale-95 origin-right transition-all duration-300 rounded-2xl overflow-hidden cursor-pointer"
           onClick={() => go("left")} style={{ background: prev.gradient, border: "1px solid rgba(255,255,255,0.06)", minHeight: 320 }}>
-          <div style={{ height: 160, overflow: "hidden" }}><img src={prev.screenshot} alt={ptitle(prev)} style={{ width: "100%", height: "100%", objectFit: "cover" }} /></div>
+          <div style={{ height: 160, overflow: "hidden" }}><ProjectCover project={prev} /></div>
           <div className="p-4"><p className="text-white font-semibold text-sm line-clamp-2">{ptitle(prev)}</p></div>
         </div>
 
         {/* main card */}
         <div className={`flex-1 max-w-xl project-card transition-all duration-300 ${animating ? (direction === "right" ? "opacity-0 translate-x-8" : "opacity-0 -translate-x-8") : "opacity-100 translate-x-0"}`}>
           <div className="relative overflow-hidden" style={{ height: 220 }}>
-            <img src={p.screenshot} alt={ptitle(p)} loading="lazy" decoding="async" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            <ProjectCover project={p} />
             <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, transparent 55%, rgba(8,12,24,0.85) 100%)" }} />
             <div className="absolute top-3 right-3 flex gap-2 flex-wrap justify-end">
               {p.tags.map((t) => (<span key={t} className={`tag tag-${p.tagColor}`}>{t}</span>))}
@@ -443,7 +487,7 @@ function ProjectCarousel({ onReadMore }: { onReadMore: (p: Project) => void }) {
         {/* next ghost */}
         <div className="hidden lg:block w-52 flex-shrink-0 opacity-30 scale-95 origin-left transition-all duration-300 rounded-2xl overflow-hidden cursor-pointer"
           onClick={() => go("right")} style={{ background: next.gradient, border: "1px solid rgba(255,255,255,0.06)", minHeight: 320 }}>
-          <div style={{ height: 160, overflow: "hidden" }}><img src={next.screenshot} alt={ptitle(next)} loading="lazy" decoding="async" style={{ width: "100%", height: "100%", objectFit: "cover" }} /></div>
+          <div style={{ height: 160, overflow: "hidden" }}><ProjectCover project={next} /></div>
           <div className="p-4"><p className="text-white font-semibold text-sm line-clamp-2">{ptitle(next)}</p></div>
         </div>
 
@@ -594,27 +638,8 @@ function ExperienceModal({ experience, onClose }: { experience: Experience; onCl
   const headerMutedColor = experience.lightHeader ? "#475569" : "rgba(255,255,255,0.82)";
   const pillBackground = experience.lightHeader ? "rgba(15,23,42,0.08)" : "rgba(255,255,255,0.18)";
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
-    document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
-  }, [onClose]);
-
   return (
-    <div
-      style={{
-        position: "fixed", inset: 0, zIndex: 1000,
-        background: "rgba(0,0,0,0.88)", backdropFilter: "blur(10px)",
-        display: "flex", alignItems: "center", justifyContent: "center",
-        padding: "1.5rem", animation: "reveal-up 0.3s ease forwards",
-      }}
-      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div style={{
-        background: "rgba(10,15,30,0.98)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "24px", maxWidth: "640px", width: "100%",
-        maxHeight: "88vh", overflowY: "auto",
-        boxShadow: "0 40px 80px rgba(0,0,0,0.7)",
-      }}>
+    <DetailDialog title={title} onClose={onClose}>
         <div style={{
           background: experience.lightHeader ? "#ffffff" : experience.color,
           borderRadius: "24px 24px 0 0", padding: "2rem",
@@ -625,7 +650,7 @@ function ExperienceModal({ experience, onClose }: { experience: Experience; onCl
             backgroundImage: "radial-gradient(circle at 80% 20%, #fff 0%, transparent 60%)",
             pointerEvents: "none",
           }} />
-          <div className="flex items-start justify-between gap-4">
+          <div className="flex items-start justify-between gap-4 pe-10">
             <div className="flex min-w-0 flex-col items-start sm:flex-row sm:items-center gap-4 [overflow-wrap:anywhere]">
               <ExperienceLogoMark experience={experience} size={64} />
               <div>
@@ -633,13 +658,6 @@ function ExperienceModal({ experience, onClose }: { experience: Experience; onCl
                 <p style={{ color: headerMutedColor, fontSize: "0.8rem", marginTop: "4px" }}>{org}</p>
               </div>
             </div>
-            <button onClick={onClose} aria-label={lang === "ar" ? "إغلاق" : "Close"} style={{
-              background: experience.lightHeader ? "rgba(15,23,42,0.06)" : "rgba(255,255,255,0.18)",
-              border: `1px solid ${experience.lightHeader ? "rgba(15,23,42,0.16)" : "rgba(255,255,255,0.3)"}`,
-              borderRadius: "50%", width: "36px", height: "36px", cursor: "pointer",
-              color: headerTextColor, fontSize: "1rem", flexShrink: 0,
-              display: "flex", alignItems: "center", justifyContent: "center",
-            }}>✕</button>
           </div>
           <div className="flex flex-wrap gap-2 mt-5">
             <span style={{ background: pillBackground, color: headerMutedColor, borderRadius: "999px", padding: "3px 12px", fontSize: "0.72rem", fontWeight: 600 }}>{lang === "ar" ? experience.dateAr : experience.date}</span>
@@ -656,8 +674,7 @@ function ExperienceModal({ experience, onClose }: { experience: Experience; onCl
             ))}
           </ul>
         </div>
-      </div>
-    </div>
+    </DetailDialog>
   );
 }
 
@@ -998,9 +1015,6 @@ export default function Home() {
           <p className="text-sm max-w-lg leading-relaxed mb-10"
             style={{ color: "hsl(215 20% 62%)", opacity: 0, animation: "reveal-up 0.8s 0.55s ease forwards" }}>
             {t.heroPara}
-            <a href="#certifications" className="azure-link">
-              <bdi dir="ltr">Microsoft Certified: Azure Fundamentals (AZ-900)</bdi>
-            </a>
           </p>
 
           <div className="flex flex-wrap gap-4" style={{ opacity: 0, animation: "reveal-up 0.8s 0.7s ease forwards" }}>
@@ -1050,7 +1064,7 @@ export default function Home() {
             <SectionReveal delay={180}>
               <div className="grid grid-cols-2 gap-4">
                 {[
-                  { label: t.stats.projects, value: "6", color: "#a78bfa", icon: "💻" },
+                  { label: t.stats.projects, value: String(projects.length), color: "#a78bfa", icon: "💻" },
                   { label: t.stats.showcase, value: lang === "ar" ? "الأول" : "1st", color: "#fbbf24", icon: "🏆" },
                   { label: t.stats.internship, value: lang === "ar" ? "12 أسبوعاً" : "12-week", color: "#fb923c", icon: "🏢" },
                   { label: t.stats.events, value: "5+", color: "#4ade80", icon: "🎯" },
@@ -1096,15 +1110,6 @@ export default function Home() {
         <div className="max-w-5xl mx-auto">
           <SectionReveal><h2 className="section-title mb-14">{t.projectsTitle}</h2></SectionReveal>
           <SectionReveal delay={80}><ProjectCarousel onReadMore={setSelectedProject} /></SectionReveal>
-          <SectionReveal delay={160}>
-            <p className="mt-10 text-sm" style={{ color: "hsl(215 20% 55%)" }}>
-              <span className="font-semibold text-white">{t.otherProjects}: </span>
-              <a href="https://noor-ashy.vercel.app/" target="_blank" rel="noopener noreferrer"
-                className="underline underline-offset-4 hover:text-blue-300 transition-colors">
-                {lang === "ar" ? "Noor — تطبيق ويب ثنائي اللغة (العربية والإنجليزية)" : "Noor — bilingual Arabic/English web app"}
-              </a>
-            </p>
-          </SectionReveal>
         </div>
       </section>
 

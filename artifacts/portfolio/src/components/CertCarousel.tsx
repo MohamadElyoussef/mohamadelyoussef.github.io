@@ -4,7 +4,6 @@ import { useState, useRef } from "react";
 import isc2Logo from "@assets/image_1776186885035.png";
 import googleLogo from "@assets/image_1776186911030.png";
 import awsLogo from "@assets/image_1776186946154.png";
-import ciscoLogo from "@assets/image_1776178352842.png";
 import { useLang } from "@/context/LanguageContext";
 
 interface Cert {
@@ -14,29 +13,29 @@ interface Cert {
   issuerAr?: string;
   id?: string;
   accentColor: string;
-  logo: string;
-  logoBg?: string;
-  logoFilter?: string;
+  logo?: string;
   year?: string;
-  status?: string;
-  statusAr?: string;
+  verify?: string;
 }
 
 const certs: Cert[] = [
   {
-    title: "Cisco CCNA 200-301",
-    titleAr: "Cisco CCNA 200-301",
-    accentColor: "#84cc16",
-    logoBg: "linear-gradient(135deg, #facc15 0%, #22c55e 100%)",
-    logoFilter: "brightness(0) invert(1)",
-    logo: ciscoLogo,
-    status: "In progress",
-    statusAr: "قيد الدراسة",
+    title: "Microsoft Certified: Azure Fundamentals",
+    titleAr: "شهادة Microsoft في أساسيات Azure",
+    issuer: "Microsoft · AZ-900", issuerAr: "Microsoft · AZ-900",
+    year: "Dec 2026", accentColor: "#66bdff",
+    verify: "https://learn.microsoft.com/en-us/users/mohamadahmadelyoussef/credentials/e456fb6733646b4b",
   },
   { title: "Google Cybersecurity Professional Certificate", titleAr: "شهادة Google الاحترافية في الأمن السيبراني", issuer: "Google / Coursera", issuerAr: "Google / Coursera", id: "0HVUQ3HGHMMB", accentColor: "#4285f4", logo: googleLogo, year: "Dec 2025" },
   { title: "ISC2 Certified in Cybersecurity (CC) Course", titleAr: "دورة ISC2 المعتمدة في الأمن السيبراني (CC)", issuer: "Coursera", issuerAr: "Coursera", accentColor: "#4a9f5c", logo: isc2Logo },
   { title: "AWS Academy Graduate — Cloud Foundations & Cloud Operations", titleAr: "خريج أكاديمية AWS — أساسيات السحابة وعملياتها", issuer: "AWS Academy", issuerAr: "أكاديمية AWS", accentColor: "#f90", logo: awsLogo, year: "2025" },
 ];
+
+function CredentialLogo({ cert }: { cert: Cert }) {
+  return cert.logo
+    ? <img src={cert.logo} alt="" width={44} height={44} className="object-contain rounded-md" />
+    : <FaMicrosoft size={38} aria-hidden="true" color={cert.accentColor} />;
+}
 
 export default function CertCarousel() {
   const { lang } = useLang();
@@ -70,22 +69,6 @@ export default function CertCarousel() {
 
   return (
     <div className="flex flex-col items-center gap-8">
-      <article className="azure-credential">
-        <FaMicrosoft size={38} aria-hidden="true" color="#66bdff" />
-        <div>
-          <p className="text-sm text-sky-300 font-medium">
-            <bdi>AZ-900</bdi> / <time dateTime="2026-12-20">{lang === "ar" ? "٢٠ ديسمبر ٢٠٢٦" : "20 December 2026"}</time>
-          </p>
-          <h3 className="mt-2 text-xl font-semibold text-white">
-            <bdi dir="ltr">Microsoft Certified: Azure Fundamentals</bdi>
-          </h3>
-        </div>
-        <a href="https://learn.microsoft.com/en-us/users/mohamadahmadelyoussef/credentials/e456fb6733646b4b"
-          target="_blank" rel="noopener noreferrer">
-          {lang === "ar" ? "التحقق عبر Microsoft Learn" : "Verify on Microsoft Learn"}
-          <ExternalLink size={16} aria-hidden="true" />
-        </a>
-      </article>
       <div className="flex items-center justify-between w-full max-w-xl">
         <span className="text-sm font-mono" style={{ color: "#a3b2cc" }}>
           {String(current + 1).padStart(2, "0")} / {String(certs.length).padStart(2, "0")}
@@ -106,7 +89,7 @@ export default function CertCarousel() {
         <div className="hidden lg:flex w-48 flex-shrink-0 flex-col items-center justify-center opacity-25 scale-90 origin-right cursor-pointer rounded-2xl p-6 transition-all duration-300"
           style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.06)" }}
           onClick={() => go("left")}>
-          <img src={prev.logo} alt={prev.issuer} style={{ width: 44, height: 44, objectFit: "contain", borderRadius: 8, marginBottom: 10 }} />
+          <CredentialLogo cert={prev} />
           <p className="text-white text-xs font-semibold text-center line-clamp-2">{certTitle(prev)}</p>
         </div>
 
@@ -119,19 +102,22 @@ export default function CertCarousel() {
           <div className="p-5 sm:p-8" aria-live="polite">
             <div className="flex items-start gap-3 mb-6">
               <div className="flex-shrink-0 w-16 h-16 rounded-xl flex items-center justify-center"
-                style={{ background: cert.logoBg ?? "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.08)" }}>
-                <img src={cert.logo} alt={cert.issuer ?? cert.title} style={{ width: 44, height: 44, objectFit: "contain", borderRadius: 6, filter: cert.logoFilter }} />
+                style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.08)" }}>
+                <CredentialLogo cert={cert} />
               </div>
               <div>
                 <p className="text-white font-bold text-base leading-snug mb-1">{certTitle(cert)}</p>
-                {(cert.issuer || cert.status) && (
+                {cert.issuer && (
                   <p className="text-sm font-medium" style={{ color: cert.accentColor }}>
-                    {lang === "ar" ? (cert.issuerAr ?? cert.statusAr) : (cert.issuer ?? cert.status)}
+                    {lang === "ar" ? (cert.issuerAr ?? cert.issuer) : cert.issuer}
                   </p>
                 )}
               </div>
             </div>
             <div className="flex flex-wrap gap-2 items-center justify-between">
+              {cert.verify && <a href={cert.verify} className="inline-flex items-center gap-2 min-h-11 text-sm text-sky-300 hover:underline" target="_blank" rel="noopener noreferrer">
+                {lang === "ar" ? "التحقق عبر Microsoft Learn" : "Verify on Microsoft Learn"} <ExternalLink size={15} aria-hidden="true" />
+              </a>}
               {cert.id && <span className="tag tag-blue text-xs font-mono">ID: {cert.id}</span>}
               {cert.year && <span className="text-xs font-mono px-3 py-1 rounded-full"
                 style={{ background: "rgba(255,255,255,0.05)", color: "#a3b2cc" }}>{cert.year}</span>}
@@ -143,7 +129,7 @@ export default function CertCarousel() {
         <div className="hidden lg:flex w-48 flex-shrink-0 flex-col items-center justify-center opacity-25 scale-90 origin-left cursor-pointer rounded-2xl p-6 transition-all duration-300"
           style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.06)" }}
           onClick={() => go("right")}>
-          <img src={next.logo} alt={next.issuer} style={{ width: 44, height: 44, objectFit: "contain", borderRadius: 8, marginBottom: 10 }} />
+          <CredentialLogo cert={next} />
           <p className="text-white text-xs font-semibold text-center line-clamp-2">{certTitle(next)}</p>
         </div>
       </div>

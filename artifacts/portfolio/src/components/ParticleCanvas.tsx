@@ -6,7 +6,8 @@ interface Particle {
   vx: number;
   vy: number;
   radius: number;
-  opacity: number;
+  driftX: number;
+  driftY: number;
   baseOpacity: number;
   glowing: boolean;
   glowIntensity: number;
@@ -24,35 +25,44 @@ export default function ParticleCanvas() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const COUNT = Math.min(160, Math.max(40, Math.round(window.innerWidth / 8)));
     const REPEL_RADIUS = 130;
     const REPEL_STRENGTH = 4.5;
     const GLOW_RADIUS = 100;
     const MAX_SPEED = 0.7;
-    const FRICTION = 0.96;
-    const CONNECTION_DIST = 100;
+    const FRICTION = 0.94;
+    const CONNECTION_DIST = 128;
 
     const resize = () => {
+      for (const p of particlesRef.current) {
+        p.x *= window.innerWidth / canvas.width;
+        p.y *= window.innerHeight / canvas.height;
+      }
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
+      if (motion.matches) restart();
     };
-    resize();
+
 
     const initParticles = () => {
-      particlesRef.current = Array.from({ length: COUNT }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        vx: (Math.random() - 0.5) * 0.3,
-        vy: (Math.random() - 0.5) * 0.3,
-        radius: Math.random() * 1.5 + 0.4,
-        opacity: Math.random() * 0.5 + 0.2,
-        baseOpacity: Math.random() * 0.5 + 0.2,
-        glowing: false,
-        glowIntensity: 0,
-      }));
+      particlesRef.current = Array.from({ length: COUNT }, () => {
+        const angle = Math.random() * Math.PI * 2;
+        const drift = 0.18 + Math.random() * 0.22;
+        return {
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx: 0, vy: 0,
+          driftX: Math.cos(angle) * drift,
+          driftY: Math.sin(angle) * drift,
+          radius: Math.random() * 1.5 + 0.6,
+          baseOpacity: Math.random() * 0.5 + 0.2,
+          glowing: false,
+          glowIntensity: 0,
+        };
+      });
     };
-    initParticles();
+
 
     const onMouseMove = (e: MouseEvent) => {
       mouseRef.current = { x: e.clientX, y: e.clientY };
@@ -64,7 +74,10 @@ export default function ParticleCanvas() {
     window.addEventListener("mouseleave", onMouseLeave);
     window.addEventListener("resize", resize);
 
-    const draw = () => {
+    let lastTime = 0;
+    const draw = (now: number) => {
+      const step = lastTime ? Math.min(3, (now - lastTime) * 0.06) : 1;
+      lastTime = now;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       const mouse = mouseRef.current;
       const particles = particlesRef.current;
@@ -83,8 +96,8 @@ export default function ParticleCanvas() {
           p.vy += ny * force * 0.08;
         }
 
-        p.vx *= FRICTION;
-        p.vy *= FRICTION;
+        p.vx *= FRICTION ** step;
+        p.vy *= FRICTION ** step;
 
         const speed = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
         if (speed > MAX_SPEED) {
@@ -92,8 +105,8 @@ export default function ParticleCanvas() {
           p.vy = (p.vy / speed) * MAX_SPEED;
         }
 
-        p.x += p.vx;
-        p.y += p.vy;
+        p.x += (p.driftX + p.vx) * step;
+        p.y += (p.driftY + p.vy) * step;
 
         if (p.x < 0) p.x = canvas.width;
         if (p.x > canvas.width) p.x = 0;
@@ -129,7 +142,7 @@ export default function ParticleCanvas() {
           const cy = p.y - q.y;
           const cdist = Math.sqrt(cx * cx + cy * cy);
           if (cdist < CONNECTION_DIST) {
-            const alpha = (1 - cdist / CONNECTION_DIST) * 0.12;
+            const alpha = (1 - cdist / CONNECTION_DIST) * 0.2;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
@@ -140,12 +153,21 @@ export default function ParticleCanvas() {
         }
       }
 
-      if (!reduced) animRef.current = requestAnimationFrame(draw);
+      if (!motion.matches) animRef.current = requestAnimationFrame(draw);
     };
 
-    animRef.current = requestAnimationFrame(draw);
+    function restart() {
+      cancelAnimationFrame(animRef.current);
+      lastTime = 0;
+      animRef.current = requestAnimationFrame(draw);
+    }
+    resize();
+    initParticles();
+    restart();
+    motion.addEventListener("change", restart);
 
     return () => {
+      motion.removeEventListener("change", restart);
       cancelAnimationFrame(animRef.current);
       window.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("mouseleave", onMouseLeave);

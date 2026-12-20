@@ -16,7 +16,7 @@ const en = {
   aboutTitle: "About Me",
   aboutP1: (bold: (t: string) => ReactElement) => <>I'm an {bold("IT Networking & Security graduate")} of Ajman University. I completed all degree requirements in August 2026. I'm available immediately.</>,
   aboutP2: "During a 12-week internship at e& in the Network Automation & Orchestration department, I built NetGuard, an AI-based network intrusion detection system, and presented it to the department Director. I'm now working as a field researcher for the Government of Sharjah.",
-  aboutP3: "I work across networking, security and AI, and I'm currently preparing for the Cisco CCNA.",
+  aboutP3: "I’m especially interested in using Python to automate network operations and analyze security data.",
   stats: { projects: "Projects", showcase: "Place — Senior Design Showcase", internship: "Internship at e&", events: "Events Attended" },
   skillsTitle: "Skills & Tools",
   skillsCat1: "Networking",
@@ -37,7 +37,6 @@ const en = {
   sendingBtn: "Sending...",
   invalidEmail: "Please enter a valid email address (e.g. name@example.com).",
   sendFailed: "Failed to send — please try again or reach out on LinkedIn.",
-  otherProjects: "Other projects",
   publishedArticles: "Published Articles (2026)",
   footer: (year: number) => `© ${year} Mohamad Elyoussef`,
 };
@@ -56,7 +55,7 @@ const ar = {
   aboutTitle: "من أنا",
   aboutP1: (bold: (t: string) => ReactElement) => <>أنا {bold("خريج شبكات وأمن تقنية المعلومات")} من جامعة عجمان. أتممت جميع متطلبات الدرجة في أغسطس 2026. أنا متاح للعمل فوراً.</>,
   aboutP2: "خلال تدريب لمدة 12 أسبوعاً في e& بقسم أتمتة الشبكات والتنسيق، طوّرت NetGuard، وهو نظام لاكتشاف اختراقات الشبكات بالذكاء الاصطناعي، وقدّمته إلى مدير القسم. أعمل حالياً باحثاً ميدانياً لدى حكومة الشارقة.",
-  aboutP3: "أعمل في مجالات الشبكات والأمن والذكاء الاصطناعي، وأستعد حالياً للحصول على شهادة Cisco CCNA.",
+  aboutP3: "أهتم بشكل خاص باستخدام بايثون لأتمتة عمليات الشبكات وتحليل البيانات الأمنية.",
   stats: { projects: "مشاريع", showcase: "المركز — معرض مشاريع التخرج", internship: "تدريب في e&", events: "فعاليات حضرتها" },
   skillsTitle: "المهارات والأدوات",
   skillsCat1: "الشبكات",
@@ -77,7 +76,6 @@ const ar = {
   sendingBtn: "جارٍ الإرسال...",
   invalidEmail: "يرجى إدخال عنوان بريد إلكتروني صحيح (مثال: name@example.com).",
   sendFailed: "تعذّر الإرسال — يرجى المحاولة مجدداً أو التواصل معي عبر LinkedIn.",
-  otherProjects: "مشاريع أخرى",
   publishedArticles: "مقالات منشورة (2026)",
   footer: (year: number) => `© ${year} محمد اليوسف`,
 };
